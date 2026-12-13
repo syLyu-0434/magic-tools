@@ -114,23 +114,15 @@
         ::-webkit-scrollbar-track { background: #020617; }
         ::-webkit-scrollbar-thumb { background: #059669; border-radius: 10px; }
     </style>
+<link rel="stylesheet" href="research-v4.css">
 </head>
-<body class="min-h-screen selection:bg-emerald-500 selection:text-white flex flex-col items-center">
+<body class="v4 min-h-screen selection:bg-emerald-500 selection:text-white flex flex-col items-center">
 
     <!-- 背景 Canvas -->
     <canvas id="canvas-bg"></canvas>
 
     <!-- 頂部導航 -->
-    <nav class="w-full max-w-7xl px-6 py-8 flex justify-between items-center z-10">
-        <a href="index.html" class="nav-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white flex items-center gap-2 group">
-            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
-            <span>返回大廳</span>
-        </a>
-        <div class="text-right">
-            <h2 class="text-xl font-bold text-emerald-400">PHYSICS LAB</h2>
-            <p class="text-[10px] text-slate-500 font-mono tracking-widest">REALITY DISTORTION: READY</p>
-        </div>
-    </nav>
+    <header class="archive-nav"><strong>瑜的神祕妙妙工具屋</strong><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html">地圖</a><a href="contact.html">通訊</a></header>
 
     <!-- 主要內容 -->
     <main class="container mx-auto px-4 py-8 flex flex-col items-center z-10 w-full max-w-6xl">
@@ -142,12 +134,13 @@
                 <i class="fa-solid fa-atom text-4xl text-emerald-400 animate-spin-slow" style="animation-duration: 10s;"></i>
             </div>
             <h1 class="text-3xl md:text-5xl font-black mb-4 text-white relative">
-                實驗室數據庫
+                實驗器材室
             </h1>
             <p class="text-slate-400 text-sm tracking-wider">在這裡，牛頓的棺材板由你來按住。</p>
         </div>
 
-        <!-- 篩選控制器 (簡化版) -->
+        <label for="archive-search">搜尋實驗</label><br><input id="archive-search" class="archive-search" type="search" placeholder="名稱、分類或 MODE">
+<!-- 篩選控制器 (簡化版) -->
         <div class="flex flex-wrap justify-center gap-2 mb-10 w-full max-w-4xl" id="filters">
             <button class="filter-btn active" data-filter="all">全部 (All)</button>
             <button class="filter-btn" data-filter="physics">物理</button>
@@ -340,7 +333,7 @@
     </main>
 
     <footer class="mt-auto py-8 text-slate-600 text-xs text-center font-mono">
-        SYSTEM_ID: LAB_v3.1 | 瑜的神祕妙妙工具屋
+        SYSTEM_ID: LAB_v4.0_PREVIEW | 瑜的神祕妙妙工具屋
     </footer>
 
     <script>
@@ -431,5 +424,5 @@
         });
 
     </script>
-</body>
+<script>(()=>{const input=document.getElementById('archive-search');const update=()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll('#experiment-grid>a').forEach(a=>{a.hidden=!!q&&!a.textContent.toLowerCase().includes(q)})};input.addEventListener('input',update);})();</script></body>
 </html>
