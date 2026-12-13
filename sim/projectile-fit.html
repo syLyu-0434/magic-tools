@@ -90,8 +90,9 @@
         ::-webkit-scrollbar-thumb { background: #4338ca; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
     </style>
+<link rel="stylesheet" href="experiment-v4.css">
 </head>
-<body class="p-4 md:p-8 min-h-screen flex flex-col items-center">
+<body class="p-4 md:p-8 min-h-screen flex flex-col items-center exp-v4 exp-analysis">
 
     <div class="bg-glow"></div>
 
@@ -102,9 +103,9 @@
             <span>返回實驗室</span>
         </a>
         <div class="text-right">
-            <h1 class="text-2xl font-black text-indigo-400 tracking-tight flex items-center gap-2 justify-end">
+            <span class="experiment-label">EXP 02 · PHYSICS · MODE: ANALYSIS</span><h1 class="text-2xl font-black text-indigo-400 tracking-tight flex items-center gap-2 justify-end">
                 <i class="fa-solid fa-chart-line"></i> 斜向拋射參數擬合
-            </h1>
+            </h1><p class="experiment-question">如何由觀測資料反推拋體的初始條件？</p>
             <p class="text-xs text-slate-500 font-mono tracking-widest">PROJECTILE FORECASTING SYSTEM</p>
         </div>
     </nav>
@@ -209,6 +210,7 @@
             </div>
         </div>
     </main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>調整或輸入觀測點後比較擬合曲線。檢查殘差與座標、時間單位，並留意模型的重力與無空氣阻力假設。</p></details>
 
     <script>
         const g = 9.81;
