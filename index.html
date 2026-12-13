@@ -224,8 +224,9 @@
             #halloween-dialog, #halloween-open { transition: none !important; }
         }
     </style>
+<link rel="stylesheet" href="research-v4.css">
 </head>
-<body class="min-h-screen selection:bg-cyan-500 selection:text-white">
+<body class="v4 min-h-screen selection:bg-cyan-500 selection:text-white">
 
     <!-- 背景特效 Canvas -->
     <canvas id="canvas-bg"></canvas>
@@ -240,9 +241,9 @@
     </div>
 
     <!-- 側邊欄按鈕 -->
-    <button id="menu-btn" onclick="toggleSidebar()" class="fixed top-8 left-8 z-50 p-4 rounded-xl bg-white/5 hover:bg-cyan-500/20 backdrop-blur-xl border border-white/10 text-white transition-all duration-300 group shadow-2xl">
+    <header class="archive-nav"><strong>瑜的神祕妙妙工具屋</strong><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html">地圖</a><a href="contact.html">通訊</a><button id="menu-btn" onclick="toggleSidebar()" class="fixed top-8 left-8 z-50 p-4 rounded-xl bg-white/5 hover:bg-cyan-500/20 backdrop-blur-xl border border-white/10 text-white transition-all duration-300 group shadow-2xl">
         <i class="fa-solid fa-bars-staggered text-xl group-hover:scale-110 transition-transform"></i>
-    </button>
+    </button></header>
 
     <!-- 側邊欄本體 -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 w-80 sidebar-glass transform -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] z-40 flex flex-col pt-32 px-8 shadow-2xl">
@@ -315,7 +316,7 @@
     <!-- 主要內容 -->
     <main class="relative z-10 container mx-auto px-6 min-h-screen flex flex-col items-center justify-center py-20" id="main-content">
         
-        <!-- Logo (點擊 3 次觸發算命) -->
+        <section class="archive-hero"><div><p class="archive-kicker">FIELD NOTES / PERSONAL LABORATORY</p><h1>瑜的神祕妙妙工具屋</h1><p>一些物理、一些數學，以及一些不知道為什麼存在的東西。</p></div>
         <div class="mb-10 relative group cursor-pointer animate-float" id="logo-container">
             <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full blur-2xl opacity-30 group-hover:opacity-60 transition duration-1000"></div>
             <div class="relative w-40 h-40 rounded-full bg-slate-900 ring-1 ring-white/20 flex items-center justify-center overflow-hidden shadow-2xl logo-circle">
@@ -324,15 +325,10 @@
             </div>
         </div>
 
-        <!-- 標題 -->
-        <div class="text-center mb-10">
-            <h1 class="text-5xl md:text-7xl font-bold mb-6 glitch tracking-tighter" data-text="瑜的神祕妙妙工具屋">瑜的神祕妙妙工具屋</h1>
-            <div class="h-1 w-24 bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto mb-6"></div>
-            <p class="text-slate-400 text-lg md:text-xl font-light tracking-[0.3em] uppercase">Yu's Magic Tool House</p>
-        </div>
-
+</section>
+<div class="archive-columns">
         <!-- 最新消息 -->
-        <div class="w-full max-w-2xl mb-12 animate-float-delay">
+        <section class="archive-log" style="grid-column:2;grid-row:1"><h2>研究日誌</h2>
             <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
                 <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
                     <i class="fa-solid fa-bullhorn text-cyan-400 group-hover:text-purple-400 transition-colors"></i> 最新消息
@@ -377,10 +373,10 @@
                     </li>
                 </ul>
             </div>
-        </div>
+        </section>
 
         <!-- 工具傳送門 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 w-full max-w-7xl px-4" id="tool-grid">
+        <section style="grid-column:1;grid-row:1"><h2>研究室索引</h2><div id="tool-grid">
             
             <!-- 臺灣行政區填圖 -->
             <a href="taiwan-map.html" class="glass-card p-8 rounded-3xl flex flex-col items-center text-center group relative overflow-hidden">
@@ -432,7 +428,8 @@
             
         </div>
 
-        <!-- 惡搞按鈕 (不穩定的核心) -->
+        </section></div>
+<!-- 惡搞按鈕 (不穩定的核心) -->
         <button id="chaos-btn" onclick="handleChaosClick()" class="mt-20 px-10 py-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold transition-all duration-300 shadow-[0_0_20px_rgba(220,38,38,0.5)] hover:shadow-[0_0_40px_rgba(220,38,38,0.8)] active:scale-95 group relative z-50">
             <span class="relative z-10 flex items-center gap-2">
                 <i class="fa-solid fa-radiation animate-spin-slow"></i>
@@ -472,7 +469,7 @@
     </dialog>
 
     <footer class="relative z-10 py-12 text-center text-slate-600 text-xs tracking-widest uppercase">
-        <p>&copy; <span id="year"></span> 瑜的神祕妙妙工具屋 | Beta 3.1</p>
+        <p>&copy; <span id="year"></span> 瑜的神祕妙妙工具屋 | Version 4.0 Preview</p>
     </footer>
 
     <script>
@@ -976,7 +973,7 @@
             }).formatToParts(new Date());
             const month = Number(taipeiDate.find(part => part.type === 'month').value);
             const day = Number(taipeiDate.find(part => part.type === 'day').value);
-            const inSeason = (month === 10 && day >= 25) || (month === 11 && day === 1);
+            const inSeason = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Taipei",year:"numeric"}).format(new Date()) === "2026" && ((month === 10 && day >= 25) || (month === 11 && day === 1));
             const launch = document.getElementById('halloween-launch');
             if (!inSeason || !launch) return;
             const opener = document.getElementById('halloween-open');
@@ -1018,7 +1015,7 @@
         (() => {
             const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
             const part = type => parts.find(p => p.type === type).value;
-            document.getElementById('christmas-launch').hidden = !(part('year') === '2026' && part('month') === '12' && Number(part('day')) <= 25);
+            document.getElementById('christmas-launch').hidden = !(part('year') === '2026' && part('month') === '12' && Number(part('day')) >= 20 && Number(part('day')) <= 31);
         })();
     </script>
 </body>
