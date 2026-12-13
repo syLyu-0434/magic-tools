@@ -224,6 +224,11 @@
             #halloween-dialog, #halloween-open { transition: none !important; }
         }
     </style>
+<style>
+.v4 dialog#sidebar{margin:0;max-width:none}
+.v4 dialog#sidebar:not([open]){display:none}
+.v4 dialog#sidebar::backdrop{background:rgba(0,0,0,.4)}
+</style>
 <link rel="stylesheet" href="research-v4.css">
 <link rel="stylesheet" href="theme-v4.css">
 <script src="theme-v4.js"></script>
@@ -246,12 +251,12 @@
     <header class="archive-nav"><strong>瑜的神祕妙妙工具屋</strong><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html">地圖</a><a href="contact.html">通訊</a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button><button id="menu-btn" type="button" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars-staggered" aria-hidden="true"></i> 控制台</button></header>
 
     <!-- 側邊欄本體 -->
-    <aside id="sidebar" class="sidebar-glass -translate-x-full" role="dialog" aria-modal="true" aria-labelledby="console-title" aria-hidden="true" inert>
-<div class="console-head"><div><div class="console-kicker">Yu Laboratory / Control 04</div><h2 id="console-title">研究室控制台</h2><div class="console-status"><span class="console-dot" aria-hidden="true"></span><button type="button" id="sys-status">System Status: Online</button></div></div><button type="button" class="console-close" id="console-close" aria-label="關閉控制台">×</button></div>
+    <dialog id="sidebar" class="sidebar-glass -translate-x-full" role="dialog" aria-modal="true" aria-labelledby="console-title" aria-hidden="true" inert>
+<div class="console-head"><div><div class="console-kicker">Yu Laboratory / Control 04</div><h2 id="console-title">研究室控制台</h2><div class="console-status"><span class="console-dot" aria-hidden="true"></span><button type="button" id="sys-status">System Status: Online</button></div></div><button type="button" class="console-close" id="console-close" aria-label="關閉控制台" autofocus>×</button></div>
 <section aria-label="顯示設定"><div class="console-label">01 / Display</div><div class="console-theme"><button type="button" data-theme-select="light" aria-pressed="false">☀ 日間研究</button><button type="button" data-theme-select="dark" aria-pressed="false">☾ 夜間研究</button></div></section>
 <section aria-label="研究室導覽"><div class="console-label">02 / Directory</div><nav class="console-nav"><a href="index.html"><span class="console-num">01</span><span><strong>中央研究室</strong><small>研究日誌與索引</small></span><span aria-hidden="true">↗</span></a><a href="lab.html"><span class="console-num">02</span><span><strong>實驗器材室</strong><small>物理及數學模擬</small></span><span aria-hidden="true">↗</span></a><a href="notes.html"><span class="console-num">03</span><span><strong>資料檔案室</strong><small>私人筆記</small></span><span aria-hidden="true">↗</span></a><a href="teacher-exam.html"><span class="console-num">04</span><span><strong>教育研究</strong><small>教師檢定刷題</small></span><span aria-hidden="true">↗</span></a><a href="taiwan-map.html"><span class="console-num">05</span><span><strong>地理資料</strong><small>臺灣行政區挑戰</small></span><span aria-hidden="true">↗</span></a><a href="contact.html"><span class="console-num">06</span><span><strong>通訊陣列</strong><small>聯絡與合作</small></span><span aria-hidden="true">↗</span></a></nav></section>
 <section class="console-diagnostics" aria-label="系統資訊"><div class="console-label">03 / Diagnostics</div><div><span>LOCAL TIME / TPE</span><output id="console-clock">--:--</output></div><div><span>COORDS</span><output id="coords">0.0, 0.0</output></div><div><span>BUILD</span><output>V4 PREVIEW</output></div><div><button type="button" id="pmode-trigger">P-MODE: <span id="pmode-val">ACTIVE</span></button></div></section>
-</aside>
+</dialog>
 
     <!-- 遮罩 -->
     <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-30 hidden opacity-0 transition-opacity duration-500"></div>
@@ -447,6 +452,7 @@
                 const close=document.getElementById('console-close');
                 // Move focus before making the previously focused trigger inert.
                 sidebar.style.visibility='visible';
+                if(!sidebar.open) sidebar.showModal();
                 close.focus({preventScroll:true});
                 background.forEach(el=>el.inert=true);
                 requestAnimationFrame(()=>{
@@ -454,6 +460,7 @@
                 });
             }else{
                 background.forEach(el=>el.inert=false);
+                if(sidebar.open) sidebar.close();
                 if(restoreFocus&&!btn.classList.contains('vanish'))btn.focus({preventScroll:true});
                 else if(sidebar.contains(document.activeElement))document.activeElement.blur();
                 sidebar.inert=true;
@@ -463,6 +470,12 @@
             }
         }
         function toggleSidebar(){setSidebar(document.getElementById('sidebar').classList.contains('-translate-x-full'))}
+        document.getElementById('sidebar').addEventListener('cancel',e=>{e.preventDefault();setSidebar(false)});
+        document.getElementById('sidebar').addEventListener('click',e=>{
+            if(e.target!==e.currentTarget)return;
+            const b=e.currentTarget.getBoundingClientRect();
+            if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)setSidebar(false);
+        });
         document.getElementById('console-close').addEventListener('click',()=>setSidebar(false));
         document.addEventListener('keydown',e=>{
             const sidebar=document.getElementById('sidebar');
