@@ -152,13 +152,15 @@
         ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #6d28d9; }
     </style>
+    <link rel="stylesheet" href="research-v4.css">
 </head>
-<body class="min-h-screen flex flex-col items-center">
+<body class="v4 archive-room archive-notes min-h-screen flex flex-col items-center">
+    <nav class="archive-nav" aria-label="研究室導覽"><strong>瑜的神祕妙妙工具屋</strong><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html" aria-current="page">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html">地圖</a><a href="contact.html">通訊</a></nav>
 
     <div id="canvas-bg"></div>
 
     <!-- 頂部導航 -->
-    <nav class="w-full max-w-6xl px-6 py-8 flex justify-between items-center z-10">
+    <nav class="room-heading w-full max-w-6xl px-6 py-8 flex justify-between items-center z-10">
         <a href="index.html" class="nav-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white flex items-center gap-2 group">
             <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
             <span>返回大廳</span>
@@ -610,7 +612,7 @@ ${safeContent}
             particles.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(animate);
         }
-        animate();
+        if (!document.body.classList.contains("v4")) animate();
 
         // 啟動
         initList();
