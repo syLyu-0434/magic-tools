@@ -1,0 +1,138 @@
+"""V4 browser smoke and regression checks. Run locally with Playwright and Chromium.
+Use a temporary local origin and a fresh browser context; never change the live site.
+"""
+import json, pathlib, subprocess, sys, time, socket, re, traceback
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = ROOT / "v4-test-results"
+OUT.mkdir(exist_ok=True)
+PAGES = ["index.html", "lab.html", "notes.html", "teacher-exam.html", "taiwan-map.html", "contact.html", "research-room.html"]
+PAGES += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "sim").glob("*.html"))
+results = []
+def record(name, fn):
+    try:
+        fn()
+        results.append({"test": name, "status": "pass"})
+    except Exception as exc:
+        results.append({"test": name, "status": "fail", "detail": str(exc)[:1000]})
+def check(ok, message):
+    if not ok:
+        raise AssertionError(message)
+def wait_ready(page, base, path):
+    response = page.goto(base + path, wait_until="domcontentloaded", timeout=45000)
+    check(response is not None and response.ok, "HTTP error: " + path)
+    page.wait_for_timeout(500)
+def smoke(page, base, path, size):
+    errors = []
+    failures = []
+    def error(e): errors.append(str(e))
+    def fail(request): failures.append(request.url)
+    page.on("pageerror", error)
+    page.on("requestfailed", fail)
+    try:
+        wait_ready(page, base, path)
+        check(page.locator("h1").count() > 0, "missing heading")
+        # Most canvas simulations draw during initialization or on resize.
+        for canvas in page.locator("canvas:visible").all():
+            box = canvas.bounding_box()
+            check(box and box["width"] > 0 and box["height"] > 0, "zero-size canvas")
+        if path in ["index.html", "lab.html", "notes.html", "teacher-exam.html", "contact.html", "research-room.html"]:
+            check(page.evaluate("document.documentElement.scrollWidth <= innerWidth+3"), "horizontal overflow")
+        if path.startswith("sim/"):
+            check(page.locator('a[href="../lab.html"]').count() > 0, "missing lab link")
+            check("MODE:" in page.locator("body").inner_text(), "missing mode label")
+        if path in ["index.html","lab.html","notes.html","teacher-exam.html","taiwan-map.html","contact.html"] or path.startswith("sim/"):
+            page.screenshot(path=str(OUT / (size + "-" + path.replace("/", "_") + ".png")), full_page=False, timeout=12000, animations="disabled")
+        check(not errors, "; ".join(errors))
+    finally:
+        if failures:
+            results.append({"test": size + " " + path + " external request observations", "status": "observation", "detail": failures})
+        page.remove_listener("pageerror", error)
+        page.remove_listener("requestfailed", fail)
+def lab_test(page, base):
+    wait_ready(page, base, "lab.html")
+    check(page.locator("#experiment-grid>a[data-experiment]").count() == 16, "catalogue count")
+    page.locator('[data-filter="math"]').click()
+    page.locator("#archive-search").fill("Logistic")
+    check(page.locator("#experiment-grid>a[data-experiment]:visible").count() == 1, "combined filter")
+    check(page.locator("#experiment-grid>a[data-experiment]:visible").get_attribute("data-experiment") == "16", "stable ID")
+    page.locator("#archive-search").fill("")
+    page.locator('[data-filter="all"]').click()
+    check(page.locator("#experiment-grid>a[data-experiment]:visible").count() == 16, "reset filters")
+def notes_test(page, base):
+    wait_ready(page, base, "notes.html")
+    page.locator(".post-card").first.click()
+    check(page.locator(".post-card.active").count() == 1, "note selection")
+    check(len(page.locator("#post-content").inner_text()) > 30, "note content")
+def quiz_test(page, base):
+    wait_ready(page, base, "teacher-exam.html")
+    page.wait_for_function("Number(document.getElementById('statPool').textContent)>0", timeout=20000)
+    page.locator("#startBtn").click()
+    page.locator(".choice-btn").first.click()
+    page.locator("#nextBtn").click()
+    check(page.locator("#ans-count").inner_text().strip() == "1", "answer counter")
+def map_test(page, base):
+    wait_ready(page, base, "taiwan-map.html")
+    page.wait_for_selector("path.county", timeout=45000)
+    check(page.locator("path.county").count() >= 22, "county geometry missing")
+    page.locator("#zoom-in").click()
+    page.locator("#zoom-out").click()
+def logistic_test(page, base):
+    wait_ready(page, base, "sim/logistic-map.html")
+    page.locator("#step").click()
+    check(page.locator("#gen").inner_text() == "1", "single step")
+    check(abs(float(page.locator("#value").inner_text()) - 3.2*.23*(1-.23)) < 1e-6, "iteration")
+    page.locator("#run").click()
+    page.wait_for_timeout(500)
+    page.locator("#run").click()
+    check(int(page.locator("#gen").inner_text()) > 1, "play/pause")
+    page.locator("#defaults").click()
+    check(page.locator("#gen").inner_text() == "0", "reset")
+def life_test(page, base):
+    wait_ready(page, base, "sim/game-of-life.html")
+    page.locator("#step").click()
+    page.locator("#reset").click()
+    page.locator("#world").focus()
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("Space")
+    check(page.locator("#world").is_visible(), "keyboard board")
+def date_test(browser, base, timestamp, expected):
+    with browser.new_context(timezone_id="Asia/Taipei") as context:
+        context.add_init_script("""(() => {const RealDate=Date, fixed=RealDate.parse(%s); class FrozenDate extends RealDate {constructor(...a){super(...(a.length?a:[fixed]))} static now(){return fixed}};window.Date=FrozenDate;})()""" % json.dumps(timestamp))
+        page = context.new_page()
+        wait_ready(page, base, "index.html")
+        check(page.locator("#christmas-launch").is_visible() == expected, "home holiday date")
+        wait_ready(page, base, "sim/game-of-life.html?holiday=1")
+        check(page.locator("#holiday").is_visible() == expected, "life holiday date")
+def main():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    base = f"http://127.0.0.1:{port}/"
+    time.sleep(1)
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            for name, width, height in [("desktop", 1280, 900), ("mobile", 390, 844)]:
+                context = browser.new_context(viewport={"width": width,"height": height}, is_mobile=name=="mobile", has_touch=name=="mobile", reduced_motion="reduce")
+                page = context.new_page()
+                for path in PAGES:
+                    record(name+" "+path, lambda path=path: smoke(page,base,path,name))
+                for fn in [lab_test, notes_test, quiz_test, map_test, logistic_test, life_test]:
+                    record(name+" "+fn.__name__, lambda fn=fn: fn(page,base))
+                context.close()
+            for timestamp, expected in [("2026-12-19T15:59:59Z",False),("2026-12-19T16:00:00Z",True),("2026-12-31T15:59:59Z",True),("2026-12-31T16:00:00Z",False),("2027-12-20T00:00:00Z",False)]:
+                record("holiday "+timestamp, lambda ts=timestamp, ex=expected: date_test(browser,base,ts,ex))
+            browser.close()
+    finally:
+        server.terminate()
+        server.wait(timeout=5)
+        (OUT/"results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
+        for item in results: print(item["status"], item["test"], str(item.get("detail",""))[:500])
+    return 1 if any(x["status"]=="fail" for x in results) else 0
+
+if __name__ == "__main__":
+    sys.exit(main())
