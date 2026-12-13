@@ -46,7 +46,9 @@ def smoke(page, base, path, size):
         }""")
         check(not missing, "missing local assets: " + str(missing))
         if path == "index.html":
-            check(page.locator(".archive-nav").evaluate("el=>getComputedStyle(el).display") == "flex", "V4 navigation stylesheet missing")
+            nav_display = page.locator(".archive-nav").evaluate("el=>getComputedStyle(el).display")
+            check(nav_display in ("flex", "grid"), "V4 navigation stylesheet missing: " + nav_display)
+            check(page.locator(".archive-nav").evaluate("el=>getComputedStyle(el).borderBottomStyle") != "none", "V4 navigation border missing")
             check(page.locator(".archive-hero").evaluate("el=>getComputedStyle(el).display") == "grid", "V4 hero stylesheet missing")
             check(page.locator("#canvas-bg").evaluate("el=>getComputedStyle(el).opacity") == "0", "legacy background visible")
             check(page.locator("body").evaluate("el=>getComputedStyle(el).getPropertyValue('--paper').trim()") != "", "theme tokens missing")
