@@ -112,8 +112,9 @@
         }
 
     </style>
+<link rel="stylesheet" href="experiment-v4.css">
 </head>
-<body class="p-4 md:p-8 min-h-screen flex flex-col items-center">
+<body class="p-4 md:p-8 min-h-screen flex flex-col items-center exp-v4 exp-mechanics">
 
     <div class="bg-glow"></div>
 
@@ -124,9 +125,9 @@
             <span>返回實驗室</span>
         </a>
         <div class="text-right">
-            <h1 class="text-2xl font-black text-pink-400 tracking-tight flex items-center gap-2 justify-end">
+            <span class="experiment-label">EXP 05 · PHYSICS · MODE: OSCILLATION</span><h1 class="text-2xl font-black text-pink-400 tracking-tight flex items-center gap-2 justify-end">
                 <i class="fa-solid fa-arrow-down-up"></i> 彈簧阻尼振盪
-            </h1>
+            </h1><p class="experiment-question">阻尼如何改變振幅、週期與機械能？</p>
             <p class="text-xs text-slate-500 font-mono tracking-widest">DAMPED HARMONIC OSCILLATOR</p>
         </div>
     </nav>
@@ -234,6 +235,7 @@
             </div>
         </div>
     </main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>固定質量與彈簧常數後改變阻尼，觀察位移歷程及能量變化。比較欠阻尼、臨界阻尼與過阻尼的差異。</p></details>
 
     <script>
         // DOM
