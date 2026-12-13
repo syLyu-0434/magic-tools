@@ -40,11 +40,12 @@ canvas{display:block;width:100%;background:#020617;border:1px solid #334155;bord
 @media(max-width:760px){.grid{grid-template-columns:1fr}.panel{padding:14px}#scene{height:285px}#graph{height:230px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="experiment-v4.css">
 </head>
-<body>
+<body class="exp-v4 exp-mechanics">
 <main>
-<header><a href="../lab.html">← 返回實驗室</a><span class="badge">PHYSICS LAB</span></header>
-<h1>阿特伍德機：繩張力去哪裡了？</h1>
+<header><a href="../lab.html">← 返回實驗室</a><span class="experiment-label">EXP 13 · PHYSICS · MODE: ATWOOD</span></header>
+<h1>阿特伍德機：繩張力去哪裡了？</h1><p class="experiment-question">兩端質量相同時，為什麼繩張力沒有消失？</p>
 <p>改變兩側質量，觀察運動方向、兩物體受力圖、繩張力及速度與位移曲線。兩端質量相等時，張力仍然存在。</p>
 <div class="grid">
 <section class="panel" aria-label="實驗控制台">
@@ -84,7 +85,7 @@ canvas{display:block;width:100%;background:#020617;border:1px solid #334155;bord
 </div>
 </div>
 <p class="note">延伸閱讀：<a href="https://openstax.org/books/university-physics-volume-1/pages/6-1-solving-problems-with-newtons-laws" target="_blank" rel="noopener noreferrer">OpenStax《University Physics》6.1，Example 6.5</a>。理想繩張力在兩側相等，但不必等於任一物體的重量。</p>
-</main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>先設定兩端等重，再保持總質量不變改變質量差。對照各物體受力圖與加速度，注意繩張力是作用於單一物體的力。</p></details></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
