@@ -28,7 +28,7 @@
 [data-theme="dark"] .v4.archive-quiz .glass-panel .text-cyan-400{color:#a3dbe9}
 .v4 .archive-log h3,.v4 .archive-log li,.v4 .archive-log li span{color:var(--ink)}
 .v4 #chaos-btn{background:#943e2c;color:white}
-.v4 #sidebar{position:fixed;inset:0 auto 0 0;width:min(390px,94vw);height:100dvh;max-height:100dvh;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:22px;padding:22px 22px 28px;background:var(--console);color:var(--ink);border-right:2px solid var(--line);backdrop-filter:none;box-shadow:16px 0 48px #0003;z-index:65;transition:transform .25s ease,visibility .25s;transform:translateX(0)}
+.v4 #sidebar{position:fixed;inset:0 auto 0 0;width:min(390px,94vw);height:100dvh;max-height:100dvh;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:22px;padding:22px 22px 28px;background:var(--console);color:var(--ink);border-right:2px solid var(--line);backdrop-filter:none;box-shadow:16px 0 48px #0003;z-index:65;transition:transform .25s ease;transform:translateX(0)}
 .v4 #sidebar.-translate-x-full{transform:translateX(-105%);visibility:hidden;pointer-events:none}
 .v4 #sidebar.vanish{pointer-events:none}
 .v4 #overlay{z-index:60;backdrop-filter:blur(2px)}
@@ -130,3 +130,33 @@ body.archive-terminal .tools button{background:var(--surface);color:var(--ink)}
 [data-theme="light"] .exp-v4 main>aside.controls button:not(.active):not(.danger){color:#eaf3ff}
 [data-theme="light"] .exp-v4 main>section.card:not(:first-child),[data-theme="light"] .exp-v4 main>.stack,[data-theme="light"] .exp-v4 main>.grid>section:not(:first-child),[data-theme="light"] .exp-v4 main>.layout>section:not(:first-child),[data-theme="light"] .exp-v4 main>.grid>.stack{--ink:#e7ece5;color:#e7ece5}
 [data-theme="light"] .exp-v4 main>section.card:first-child{--ink:#e7ece5;color:#e7ece5}
+
+/* Modal focus, compact mobile header, and legible instrument displays. */
+.v4 #overlay{position:fixed;inset:0;background:#0008;z-index:60}
+.v4 #overlay.hidden{display:none}
+.v4 #sidebar{visibility:visible}
+.v4 #sidebar.-translate-x-full{visibility:hidden}
+.v4 .console-close:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.v4 .recent-experiment{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:12px 18px;margin-top:8px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);color:var(--ink)}
+.v4 .recent-experiment:hover{background:var(--subtle)}
+.v4 .recent-experiment small{display:block;font:11px/1.5 monospace;color:var(--muted)}
+.v4 .recent-experiment strong{font-size:14px;overflow-wrap:anywhere}
+.v4 .recent-symbol{font-size:22px;color:var(--accent)}
+.exp-v4 :is(.panel,.card,.glass-panel){color:#e7ece5;color-scheme:dark}
+.exp-v4 :is(.panel,.card,.glass-panel) .legend{color:#c7d5e5}
+.exp-v4 :is(.panel,.card,.glass-panel) .legend span{color:inherit}
+.exp-v4 :is(.panel,.card,.glass-panel) .caption{color:#b6c5cf}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child){color:#203a31;color-scheme:light}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child) .legend{color:#40574a}
+[data-theme="light"] .exp-v4 main>aside.controls #equationBox{color:#eaf3ff}
+[data-theme="light"] .exp-v4 main>aside.controls #message{color:#b8edee}
+.exp-v4 [data-theme-toggle],.logistic-theme [data-theme-toggle],.archive-terminal [data-theme-toggle]{background:var(--surface);color:var(--ink);border-color:var(--line);color-scheme:inherit}
+@media(max-width:700px){
+  .v4 .archive-nav:has(#menu-btn){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+  .v4 .archive-nav:has(#menu-btn)>strong{width:auto;margin:0;font-size:clamp(12px,3.7vw,16px);line-height:1.4;overflow-wrap:anywhere}
+  .v4 .archive-nav:has(#menu-btn)>a{display:none}
+  .v4 .archive-nav:has(#menu-btn)>button{min-width:0;margin:0;padding:8px 9px}
+  .v4 .archive-hero{padding-top:12px}
+  .v4 .archive-hero h1{max-width:none;font-size:clamp(27px,7vw,42px)}
+  .v4 #sidebar{width:min(380px,96vw);padding:18px 16px;gap:16px}
+}
