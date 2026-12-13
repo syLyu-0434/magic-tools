@@ -444,10 +444,14 @@
             if(open){
                 sidebar.inert=false;
                 sidebar.setAttribute('aria-hidden','false');
-                background.forEach(el=>el.inert=true);
                 const close=document.getElementById('console-close');
+                // Move focus before making the previously focused trigger inert.
+                sidebar.style.visibility='visible';
                 close.focus({preventScroll:true});
-                requestAnimationFrame(()=>{if(!sidebar.inert&&!sidebar.contains(document.activeElement))close.focus({preventScroll:true});});
+                background.forEach(el=>el.inert=true);
+                requestAnimationFrame(()=>{
+                    if(!sidebar.inert && document.activeElement===document.body) close.focus({preventScroll:true});
+                });
             }else{
                 background.forEach(el=>el.inert=false);
                 if(restoreFocus&&!btn.classList.contains('vanish'))btn.focus({preventScroll:true});
@@ -455,6 +459,7 @@
                 sidebar.inert=true;
                 sidebar.setAttribute('aria-hidden','true');
                 sidebar.style.transform='';
+                sidebar.style.visibility='';
             }
         }
         function toggleSidebar(){setSidebar(document.getElementById('sidebar').classList.contains('-translate-x-full'))}
