@@ -101,3 +101,7 @@ body.archive-terminal section{border-color:var(--line);background:var(--surface)
 body.archive-terminal input{background:var(--paper);color:var(--ink);border-color:var(--line)}
 body.archive-terminal button{background:var(--ink);color:var(--on-ink);border-color:var(--line)}
 body.archive-terminal .tools button{background:var(--surface);color:var(--ink)}
+
+.featured-experiment[data-resumed="true"] svg{display:none}.featured-experiment[data-resumed="true"]{grid-template-columns:1fr}
+/* Keep narrow experimental headers from introducing overflow. */
+.exp-v4 main>header{flex-wrap:wrap}.exp-v4.exp-puzzle nav{flex-wrap:wrap}.exp-v4.exp-puzzle nav>div{flex:1;min-width:140px}.exp-v4.exp-puzzle nav [data-theme-toggle]{margin:0}.logistic-theme [data-theme-toggle],.archive-terminal [data-theme-toggle]{margin-left:8px}

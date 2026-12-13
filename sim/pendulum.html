@@ -24,10 +24,12 @@ canvas{display:block;width:100%;border:1px solid #334155;background:#020617;bord
 @media(max-width:760px){.grid{grid-template-columns:1fr}.panel{padding:14px}#scene{height:300px}#graph{height:215px}}
 </style>
 <link rel="stylesheet" href="experiment-v4.css">
+<link rel="stylesheet" href="../theme-v4.css">
+<script src="../theme-v4.js"></script>
 </head>
 <body class="exp-v4 exp-mechanics">
 <main>
-<header><a href="../lab.html">← 返回實驗室</a><span class="experiment-label">EXP 10 · PHYSICS · MODE: PENDULUM</span></header>
+<header><a href="../lab.html">← 返回實驗室</a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button><span class="experiment-label">EXP 10 · PHYSICS · MODE: PENDULUM</span></header>
 <h1>單擺：小角度近似的界線</h1><p class="experiment-question">初始角度越大，小角度近似的誤差如何改變？</p>
 <p class="lead">同時釋放兩個擺：綠色依據完整的 sin θ 方程，紫色使用 sin θ ≈ θ。從 10° 慢慢調到 120°，看看誰開始落後。</p>
 <div class="grid">
