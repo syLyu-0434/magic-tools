@@ -109,3 +109,24 @@ body.archive-terminal .tools button{background:var(--surface);color:var(--ink)}
 /* Contact title's old oversized decorative blur could widen the root scroll area. */
 .v4.archive-contact main h2>div[aria-hidden],.v4.archive-contact main h2>div[class*="blur-"]{display:none}
 .v4.archive-contact main .glass-card{overflow:hidden}.v4.archive-contact main h2{overflow-wrap:anywhere}
+
+/* Day mode: paper control surfaces with dark observation instruments. */
+[data-theme="light"] .exp-v4 main>aside.controls,
+[data-theme="light"] .exp-v4 main>.grid>section:first-child,
+[data-theme="light"] .exp-v4 main>.layout>section:first-child,
+[data-theme="light"] .exp-v4 main>.glass-panel:first-child{--ink:#203a31;background:#fffcf4;color:#203a31;border-color:#b6beb0}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child) :is(h2,h3,label,p,small,.note,.hint,.extent,.range,.section h2){color:#40574a}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child) :is(output,.range .value,.control .value){color:#943e2c}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child) :is(select,input[type="number"],input[type="text"],textarea,.magic-input,.value-input){background:#f4f1e7;color:#203a31;border:1px solid #8d9b8d}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child) :is(.metric div,.readouts div,.metric,.readout,.stat){background:#e9e9db;color:#203a31;border-color:#b6beb0}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child) :is(.metric strong,.readout strong,.stat strong){color:#203a31}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child) :is(button.secondary,.preset-btn){background:#e9e9db;color:#203a31;border-color:#8d9b8d}
+[data-theme="light"] .exp-v4 :is(main>aside.controls,main>.grid>section:first-child,main>.layout>section:first-child,main>.glass-panel:first-child) button[aria-pressed="true"]{background:#284b3d;color:#fffdf6;border-color:#284b3d}
+[data-theme="light"] .exp-v4 main>.glass-panel:first-child :is(.text-white,.text-slate-300,.text-slate-400,.text-slate-500,.text-slate-600):not(button):not(input):not(select){color:#40574a}
+[data-theme="light"] .exp-v4 main>.glass-panel:first-child :is(.text-indigo-300,.text-indigo-400,.text-blue-200,.text-blue-300,.text-blue-400,.text-red-300,.text-red-400,.text-pink-300,.text-pink-400,.text-yellow-300,.text-yellow-400,.text-purple-300){color:#8b3c2d}
+[data-theme="light"] .exp-v4 main>.glass-panel:first-child :is(.bg-blue-900\/20,.bg-pink-900\/20,.bg-red-500\/10){background:#e9e9db}
+[data-theme="light"] .exp-v4.exp-puzzle main>.glass-panel:first-child button{color:#fffdf6}
+[data-theme="light"] .exp-v4 main>aside.controls .section{border-color:#b6beb0}
+[data-theme="light"] .exp-v4 main>aside.controls button:not(.active):not(.danger){color:#eaf3ff}
+[data-theme="light"] .exp-v4 main>section.card:not(:first-child),[data-theme="light"] .exp-v4 main>.stack,[data-theme="light"] .exp-v4 main>.grid>section:not(:first-child),[data-theme="light"] .exp-v4 main>.layout>section:not(:first-child),[data-theme="light"] .exp-v4 main>.grid>.stack{--ink:#e7ece5;color:#e7ece5}
+[data-theme="light"] .exp-v4 main>section.card:first-child{--ink:#e7ece5;color:#e7ece5}
