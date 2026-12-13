@@ -98,6 +98,40 @@ def life_test(page, base):
     page.keyboard.press("ArrowRight")
     page.keyboard.press("Space")
     check(page.locator("#world").is_visible(), "keyboard board")
+def theme_console_test(page, base):
+    wait_ready(page, base, "index.html")
+    page.evaluate("localStorage.removeItem('magic-tools.theme.v4'); localStorage.removeItem('magic-tools.recent.v4')")
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#menu-btn").click()
+    check(page.locator("#sidebar").get_attribute("aria-hidden") == "false", "console open")
+    check(page.locator("#console-close").evaluate("el=>el===document.activeElement"), "console focus")
+    page.locator('[data-theme-select="dark"]').click()
+    check(page.locator("html").get_attribute("data-theme") == "dark", "dark selected")
+    page.keyboard.press("Escape")
+    check(page.locator("#sidebar").get_attribute("aria-hidden") == "true", "Escape closes console")
+    check(page.locator("#menu-btn").evaluate("el=>el===document.activeElement"), "focus returned")
+    dark = page.locator("body").evaluate("el=>getComputedStyle(el).backgroundColor")
+    wait_ready(page, base, "lab.html")
+    check(page.locator("html").get_attribute("data-theme") == "dark", "theme persisted")
+    page.locator("[data-theme-toggle]").click()
+    check(page.locator("html").get_attribute("data-theme") == "light", "light selected")
+    light = page.locator("body").evaluate("el=>getComputedStyle(el).backgroundColor")
+    check(dark != light, "appearance changed")
+    wait_ready(page, base, "sim/game-of-life.html")
+    check(page.locator("html").get_attribute("data-theme") == "light", "simulation persisted")
+    page.locator("[data-theme-toggle]").click()
+    check(page.locator("html").get_attribute("data-theme") == "dark", "simulation toggle")
+    wait_ready(page, base, "index.html")
+    check(page.locator("[data-recent-experiment]").get_attribute("href") == "sim/game-of-life.html", "recent experiment")
+    page.locator("#menu-btn").click()
+    page.locator('[data-theme-select="light"]').click()
+    page.locator("#console-close").click()
+    check(page.locator("html").get_attribute("data-theme") == "light", "light restored")
+    page.screenshot(path=str(OUT / ("theme-"+str(page.viewport_size["width"])+"-light.png")), animations="disabled")
+    page.locator("[data-theme-toggle]").click()
+    page.screenshot(path=str(OUT / ("theme-"+str(page.viewport_size["width"])+"-dark.png")), animations="disabled")
+    page.locator("[data-theme-toggle]").click()
+
 def date_test(browser, base, timestamp, expected):
     with browser.new_context(timezone_id="Asia/Taipei") as context:
         context.add_init_script("""(() => {const RealDate=Date, fixed=RealDate.parse(%s); class FrozenDate extends RealDate {constructor(...a){super(...(a.length?a:[fixed]))} static now(){return fixed}};window.Date=FrozenDate;})()""" % json.dumps(timestamp))
@@ -121,7 +155,7 @@ def main():
                 page = context.new_page()
                 for path in PAGES:
                     record(name+" "+path, lambda path=path: smoke(page,base,path,name))
-                for fn in [lab_test, notes_test, quiz_test, map_test, logistic_test, life_test]:
+                for fn in [theme_console_test, lab_test, notes_test, quiz_test, map_test, logistic_test, life_test]:
                     record(name+" "+fn.__name__, lambda fn=fn: fn(page,base))
                 context.close()
             for timestamp, expected in [("2026-12-19T15:59:59Z",False),("2026-12-19T16:00:00Z",True),("2026-12-31T15:59:59Z",True),("2026-12-31T16:00:00Z",False),("2027-12-20T00:00:00Z",False)]:

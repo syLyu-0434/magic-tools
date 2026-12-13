@@ -105,3 +105,7 @@ body.archive-terminal .tools button{background:var(--surface);color:var(--ink)}
 .featured-experiment[data-resumed="true"] svg{display:none}.featured-experiment[data-resumed="true"]{grid-template-columns:1fr}
 /* Keep narrow experimental headers from introducing overflow. */
 .exp-v4 main>header{flex-wrap:wrap}.exp-v4.exp-puzzle nav{flex-wrap:wrap}.exp-v4.exp-puzzle nav>div{flex:1;min-width:140px}.exp-v4.exp-puzzle nav [data-theme-toggle]{margin:0}.logistic-theme [data-theme-toggle],.archive-terminal [data-theme-toggle]{margin-left:8px}
+
+/* Contact title's old oversized decorative blur could widen the root scroll area. */
+.v4.archive-contact main h2>div[aria-hidden],.v4.archive-contact main h2>div[class*="blur-"]{display:none}
+.v4.archive-contact main .glass-card{overflow:hidden}.v4.archive-contact main h2{overflow-wrap:anywhere}
