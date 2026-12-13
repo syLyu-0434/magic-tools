@@ -34,6 +34,22 @@ def smoke(page, base, path, size):
     try:
         wait_ready(page, base, path)
         check(page.locator("h1").count() > 0, "missing heading")
+        # Reject missing local assets, even when legacy inline styles still render.
+        missing = page.evaluate("""async () => {
+            const urls = [...document.querySelectorAll('link[rel="stylesheet"][href],script[src]')]
+                .map(e => new URL(e.href || e.src, location.href))
+                .filter(u => u.origin === location.origin);
+            return (await Promise.all(urls.map(async u => {
+                try { const r = await fetch(u); return r.ok ? null : u.pathname; }
+                catch { return u.pathname; }
+            }))).filter(Boolean);
+        }""")
+        check(not missing, "missing local assets: " + str(missing))
+        if path == "index.html":
+            check(page.locator(".archive-nav").evaluate("el=>getComputedStyle(el).display") == "flex", "V4 navigation stylesheet missing")
+            check(page.locator(".archive-hero").evaluate("el=>getComputedStyle(el).display") == "grid", "V4 hero stylesheet missing")
+            check(page.locator("#canvas-bg").evaluate("el=>getComputedStyle(el).opacity") == "0", "legacy background visible")
+            check(page.locator("body").evaluate("el=>getComputedStyle(el).getPropertyValue('--paper').trim()") != "", "theme tokens missing")
         # Most canvas simulations draw during initialization or on resize.
         for canvas in page.locator("canvas:visible").all():
             box = canvas.bounding_box()
