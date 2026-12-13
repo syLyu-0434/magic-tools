@@ -6,9 +6,10 @@
 <style>
 :root{color-scheme:dark;font-family:system-ui,"Noto Sans TC",sans-serif}*{box-sizing:border-box}body{margin:0;color:#e2e8f0;background:radial-gradient(ellipse at top right,#312e81,#020617 70%);line-height:1.6}main{max-width:1120px;margin:auto;padding:20px 16px 48px}a{color:#c4b5fd}h1{font-size:clamp(1.65rem,5vw,2.6rem);margin:20px 0 4px}h2{font-size:1.1rem;color:#ddd6fe;margin:0 0 12px}p{color:#cbd5e1}small{color:#94a3b8} .layout{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:16px}.panel{min-width:0;padding:16px;border:1px solid #4338ca;border-radius:18px;background:rgba(15,23,42,.88)}.controls{display:grid;gap:10px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}button,select{min-height:44px;color:#f8fafc;background:#312e81;border:1px solid #818cf8;border-radius:10px;padding:8px;font:inherit;cursor:pointer}button:hover{background:#4338ca}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}select,input[type=range]{width:100%}input{accent-color:#a78bfa;min-height:32px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.stats div{background:#020617;border-radius:10px;padding:9px}.stats strong{display:block;color:#c4b5fd;font-size:1.4rem;font-variant-numeric:tabular-nums}canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#020617;border:1px solid #475569;border-radius:8px;touch-action:none} .note{font-size:.9rem}#holiday{padding:12px;border:1px solid #34d399;border-radius:10px;color:#d1fae5;background:#064e3b}[hidden]{display:none!important}@media(max-width:760px){.layout{grid-template-columns:1fr}.board{grid-row:1}.panel{padding:12px}}
 </style>
-</head><body><main>
+<link rel="stylesheet" href="experiment-v4.css">
+</head><body class="exp-v4 exp-math"><main>
 <a href="../lab.html">← 返回實驗室</a>
-<h1>康威生命遊戲</h1><p>從簡單的局部規則，探索細胞自動機的複雜圖樣。每一代都依據上一代的八個鄰居同步更新。</p>
+<span class="experiment-label">EXP 15 · MATHEMATICS · MODE: CELLULAR AUTOMATON</span><h1>康威生命遊戲</h1><p class="experiment-question">相同局部規則如何產生不同的整體行為？</p><p>從簡單的局部規則，探索細胞自動機的複雜圖樣。每一代都依據上一代的八個鄰居同步更新。</p>
 <p id="holiday" hidden>🎄 聖誕節彩蛋：你解鎖了聖誕樹初始圖樣！這棵樹也必須遵守生命遊戲的原始規則。</p>
 <div class="layout"><section class="panel controls"><h2>控制台</h2>
 <div class="buttons"><button id="run" aria-pressed="false">開始</button><button id="step">下一代</button><button id="reset">回到初始</button><button id="clear">清空</button></div>
@@ -19,7 +20,7 @@
 <small>暫停後可用滑鼠或手指繪製；以鍵盤 Tab 移至格線，方向鍵選格，空白鍵切換生死。</small>
 </section><section class="panel board"><h2>生命演化格線</h2><div class="stats"><div><small>世代</small><strong id="gen">0</strong></div><div><small>存活細胞</small><strong id="pop">0</strong></div></div><canvas id="world" tabindex="0" role="img" aria-label="生命遊戲格線，可使用方向鍵移動游標與空白鍵切換細胞"></canvas><p class="note" id="cell" aria-live="polite">選取格線以編輯細胞。</p><p class="note">紫色格為存活細胞，空白格為死亡細胞。固定邊界與週期邊界都是有限格線的模擬方式，原始生命遊戲定義於無限格線。</p></section></div>
 <section class="panel" style="margin-top:16px"><h2>規則 B3/S23</h2><p>死亡細胞恰有 3 個存活鄰居時誕生；存活細胞有 2 或 3 個存活鄰居時存活，其餘死亡。鄰居包含水平、垂直與對角方向，不包含自己。</p><p class="note">觀察任務：方塊為靜止圖樣；閃爍子每 2 代重複；滑翔機每 4 代沿對角線移動一格（遠離固定邊界時）。參考：<a href="https://mathworld.wolfram.com/GameofLife.html" target="_blank" rel="noopener noreferrer">Wolfram MathWorld：Game of Life</a>。</p></section>
-</main><script>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>比較靜止方塊、振盪的閃爍子與移動的滑翔機。保持初始圖樣不變，改變邊界條件，觀察靠近邊界後的差異。</p></details></main><script>
 'use strict';
 const $=id=>document.getElementById(id);
 function evolve(old,w,h,wrap){const next=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;let xx=x+dx,yy=y+dy;if(wrap){xx=(xx+w)%w;yy=(yy+h)%h;}if(xx>=0&&xx<w&&yy>=0&&yy<h)n+=old[yy*w+xx];}next[y*w+x]=Number(n===3||(old[y*w+x]===1&&n===2));}return next;}
