@@ -3,8 +3,6 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
-  push:
-    branches: [redesign-v4]
 permissions:
   contents: read
 concurrency:
@@ -13,7 +11,7 @@ concurrency:
 jobs:
   preview:
     if: github.ref_name == 'redesign-v4' || github.head_ref == 'redesign-v4'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
