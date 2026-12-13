@@ -55,3 +55,63 @@ body.v4{background:var(--paper);color:var(--ink);font-family:system-ui,"Noto San
 .v4 #experiment-grid>a>div:first-child::before{content:none}
 .v4 #archive-results{font:13px monospace;margin:0 0 12px}
 @media(prefers-reduced-motion:reduce){.v4 *, .v4 *::before,.v4 *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* V4 room layouts: keep quiz, map and editor state styles separate. */
+.v4 .archive-nav [aria-current="page"]{font-weight:bold;color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.v4 .archive-nav a{min-height:36px;display:inline-flex;align-items:center}
+.v4.archive-room{margin:0 auto;min-height:100dvh}
+.v4.archive-room .bg-glow{display:none}
+.v4.archive-room .room-heading{width:min(1120px,92%);margin:0 auto;padding:24px 0 12px;border-bottom:1px solid var(--line)}
+.v4.archive-room .room-heading h1{color:var(--ink);font-family:Georgia,"Noto Serif TC",serif}
+.v4.archive-room .room-heading p{color:var(--muted)}
+.v4.archive-room .nav-btn,.v4.archive-room .back-btn{border:1px solid var(--line);border-radius:4px;color:var(--ink);background:transparent;box-shadow:none;backdrop-filter:none}
+.v4.archive-room .nav-btn:hover,.v4.archive-room .back-btn:hover{background:#e7e9dc;transform:none}
+.v4.archive-room main .glass-panel,.v4.archive-quiz .glass-panel{border:1px solid var(--line);border-radius:4px;background:#fffcf4;box-shadow:none;backdrop-filter:none}
+.v4.archive-notes main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;height:auto;align-items:start;padding-top:24px}
+.v4.archive-notes #post-list{width:auto;max-height:72vh;overflow:auto}
+.v4.archive-notes main>.glass-panel{width:auto;min-height:440px;padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}
+.v4.archive-notes .post-card{border:0;border-left:3px solid var(--line);border-bottom:1px solid var(--line);background:transparent;box-shadow:none;transform:none}
+.v4.archive-notes .post-card.active{border-left-color:var(--accent);background:#e9e9db}
+.v4.archive-notes .content-area,.v4.archive-notes .content-area strong{color:var(--ink)}
+.v4.archive-notes .content-area code{color:#783829;background:#eee6d5}
+.v4.archive-notes .content-area a{color:var(--accent)}
+.v4.archive-notes .content-area blockquote{color:var(--muted);background:#ede9dc;border-color:var(--accent)}
+.v4.archive-notes #post-list [class*="text-slate"],.v4.archive-notes #post-content [class*="text-slate"]{color:var(--muted)}
+.v4.archive-notes #post-list h3,.v4.archive-notes #post-content h2{color:var(--ink)}
+.v4.archive-notes #post-list .tag{color:var(--ink);background:#ebe8db}
+.v4.archive-contact main h2{color:var(--ink);text-align:left;font-family:Georgia,"Noto Serif TC",serif}
+.v4.archive-contact main>.grid{display:block;max-width:820px}
+.v4.archive-contact main .glass-card{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px 18px;align-items:center;justify-items:start;text-align:left;height:auto;padding:24px 12px;width:100%}
+.v4.archive-contact main .glass-card>div:first-child{display:none}
+.v4.archive-contact main .glass-card>div:nth-child(2){width:48px;height:48px;margin:0;grid-row:span 3}
+.v4.archive-contact main .glass-card>div:nth-child(2) i{font-size:26px}
+.v4.archive-contact main .glass-card h3,.v4.archive-contact main .glass-card p{margin:0;padding:0}
+.v4.archive-contact main .glass-card>div:last-child{grid-column:2;color:var(--accent);margin:0;overflow-wrap:anywhere}
+.v4.archive-contact .icon-glow{animation:none}
+.v4.archive-quiz>header:not(.archive-nav){margin:24px 0}
+.v4.archive-quiz #quiz-container{width:100%;max-width:none;display:flex;padding:0;min-height:380px}
+.v4.archive-quiz h1,.v4.archive-quiz h2,.v4.archive-quiz h3,.v4.archive-quiz .glass-panel [class*="text-slate-"]{color:var(--ink)}
+.v4.archive-quiz .glass-panel p,.v4.archive-quiz header p{color:var(--muted)}
+.v4.archive-quiz header [class*="text-slate"],.v4.archive-quiz header .text-white{color:var(--ink)}
+.v4.archive-quiz select,.v4.archive-quiz select option{background-color:#fffdf6;color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.v4.archive-quiz .glass-panel [class*="bg-slate-"],.v4.archive-quiz .glass-panel [class*="bg-white/"]{background:#eeece1}
+.v4.archive-quiz .choice-idle{color:var(--ink);border:1px solid var(--line);background:#fffdf6}
+.v4.archive-quiz .choice-selected{color:#124a63;background:#dcebf0;border-color:#43829b;box-shadow:none}
+.v4.archive-quiz .choice-correct{color:#174f32;background:#dcebdc;border-color:#49845b;box-shadow:none}
+.v4.archive-quiz .choice-wrong{color:#812d23;background:#f5e0d9;border-color:#b25948}
+.v4.archive-quiz .choice-disabled{background:#f0eee5}
+.v4.archive-quiz .key-hint{color:var(--ink);border-color:var(--line);background:#fffdf6}
+.v4.archive-quiz button.bg-cyan-600,.v4.archive-quiz button.bg-cyan-500,.v4.archive-quiz button.bg-emerald-500{background:var(--ink);color:white;box-shadow:none}
+.v4.archive-quiz .glass-panel .text-red-400,.v4.archive-quiz #statWrong{color:#96382b}
+.v4.archive-quiz .glass-panel .text-yellow-400,.v4.archive-quiz #statStar{color:#876006}
+.v4.archive-quiz .glass-panel .text-cyan-400{color:#17617a}
+.v4.archive-quiz .glass-panel h2.text-white,.v4.archive-quiz .glass-panel b.text-white,.v4.archive-quiz #quiz-screen .text-white:not(button){color:var(--ink)}
+.v4.archive-map{height:auto;overflow-y:auto;min-height:100dvh}
+.v4.archive-map>header:not(.archive-nav){margin:16px 0;flex-wrap:wrap}
+.v4.archive-map #game-title,.v4.archive-map #game-desc{white-space:normal;color:var(--ink)}
+.v4.archive-map main{width:100%;padding:0;min-height:0;display:block}
+.v4.archive-map #map-container{height:clamp(360px,65dvh,800px);border:1px solid var(--line);border-radius:4px;background:#172d37;box-shadow:none}
+.v4.archive-map.hard-mode #map-container{background:#301c1a;border-color:var(--accent)}
+.v4.archive-map #score-board{background:#fffdf6;color:var(--ink);border-color:var(--line);box-shadow:none}
+.v4.archive-map #score-label,.v4.archive-map #found-count,.v4.archive-map #total-count{color:var(--ink)}
+@media(max-width:700px){.v4.archive-notes main{grid-template-columns:1fr;gap:16px}.v4.archive-notes #post-list{max-height:40vh}.v4.archive-notes main>.glass-panel{min-height:280px}.v4.archive-quiz .choice-btn{padding:12px;gap:8px}.v4.archive-map #map-container{height:58dvh;min-height:350px}.v4.archive-map #title-container{max-width:60vw}}
