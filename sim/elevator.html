@@ -59,11 +59,12 @@ summary{cursor:pointer;color:#a7f3d0}
 @media(max-width:480px){.visuals{grid-template-columns:1fr}#scene{height:290px}#forces{height:240px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:12px 12px 40px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="experiment-v4.css">
 </head>
-<body>
+<body class="exp-v4 exp-mechanics">
 <main>
-<header><a href="../lab.html">← 返回實驗室</a><span class="pill">PHYSICS LAB</span></header>
-<h1>電梯裡的磅秤</h1>
+<header><a href="../lab.html">← 返回實驗室</a><span class="experiment-label">EXP 08 · PHYSICS · MODE: DYNAMICS</span></header>
+<h1>電梯裡的磅秤</h1><p class="experiment-question">磅秤的讀數由速度決定，還是加速度決定？</p>
 <p class="lead">電梯正在往上走，磅秤一定會變重嗎？分別調整速度與加速度，觀察乘客受到的力、運動方向與視重。</p>
 <div class="layout">
 <section class="panel" aria-labelledby="controlsHeading">
@@ -122,7 +123,7 @@ summary{cursor:pointer;color:#a7f3d0}
 </section>
 </div>
 </div>
-</main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>比較同為向上運動的加速與減速情境。以向上為正，乘客受地板正向力與重力；接觸時 N = m(g + a)。自由落下時 N = 0。</p></details></main>
 <script>
 "use strict";
 const G0=9.81,MAX_TIME=6;
