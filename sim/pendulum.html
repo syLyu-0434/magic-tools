@@ -23,11 +23,12 @@ canvas{display:block;width:100%;border:1px solid #334155;background:#020617;bord
 .formula{background:rgba(16,185,129,.09);border-left:3px solid #10b981;padding:12px;border-radius:8px;overflow-wrap:anywhere}.note{color:#94a3b8;font-size:.88rem}.note a{overflow-wrap:anywhere}.prompt{color:#fde68a}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.panel{padding:14px}#scene{height:300px}#graph{height:215px}}
 </style>
+<link rel="stylesheet" href="experiment-v4.css">
 </head>
-<body>
+<body class="exp-v4 exp-mechanics">
 <main>
-<header><a href="../lab.html">← 返回實驗室</a><span class="pill">PHYSICS LAB</span></header>
-<h1>單擺：小角度近似的界線</h1>
+<header><a href="../lab.html">← 返回實驗室</a><span class="experiment-label">EXP 10 · PHYSICS · MODE: PENDULUM</span></header>
+<h1>單擺：小角度近似的界線</h1><p class="experiment-question">初始角度越大，小角度近似的誤差如何改變？</p>
 <p class="lead">同時釋放兩個擺：綠色依據完整的 sin θ 方程，紫色使用 sin θ ≈ θ。從 10° 慢慢調到 120°，看看誰開始落後。</p>
 <div class="grid">
 <section class="panel" aria-label="實驗控制台">
@@ -52,7 +53,7 @@ canvas{display:block;width:100%;border:1px solid #334155;background:#020617;bord
 <p class="note">K 是第一類完全橢圓積分。畫面中的完整週期由算術幾何平均計算，動畫以四階 Runge Kutta 積分。對小於約 15° 的振幅，近似通常較好；振幅越大，兩者週期差異越明顯。所有角度顯示為度，計算一律使用弧度。</p>
 <p class="note">參考資料：<a href="https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums" target="_blank" rel="noopener noreferrer">OpenStax：Pendulums</a>、<a href="https://phys.libretexts.org/Courses/Prince_Georges_Community_College/General_Physics_I%3A_Classical_Mechanics/66%3A_Appendices/66.19%3A_The_Simple_Plane_Pendulum-_Exact_Solution" target="_blank" rel="noopener noreferrer">Physics LibreTexts：Exact Solution</a>。</p>
 </section>
-</main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>固定擺長與重力，從小角度逐步增加釋放角度，比較兩種模型的相位與週期。角度在運動方程中以弧度表示。</p></details></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), RAD=Math.PI/180, DEG=180/Math.PI;
