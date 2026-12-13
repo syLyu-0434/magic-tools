@@ -97,8 +97,9 @@
             overflow: hidden;
         }
     </style>
+<link rel="stylesheet" href="experiment-v4.css">
 </head>
-<body class="p-4 md:p-8 min-h-screen flex flex-col items-center">
+<body class="p-4 md:p-8 min-h-screen flex flex-col items-center exp-v4 exp-optics">
 
     <div class="bg-glow"></div>
 
@@ -109,9 +110,9 @@
             <span>返回實驗室</span>
         </a>
         <div class="text-right">
-            <h1 class="text-2xl font-black text-blue-400 tracking-tight flex items-center gap-2 justify-end">
+            <span class="experiment-label">EXP 04 · PHYSICS · MODE: QUANTUM</span><h1 class="text-2xl font-black text-blue-400 tracking-tight flex items-center gap-2 justify-end">
                 <i class="fa-solid fa-water"></i> 雙狹縫干涉
-            </h1>
+            </h1><p class="experiment-question">波長、狹縫間距與屏距如何影響條紋？</p>
             <p class="text-xs text-slate-500 font-mono tracking-widest">QUANTUM INTERFERENCE SIMULATOR</p>
         </div>
     </nav>
@@ -218,6 +219,7 @@
             </div>
         </div>
     </main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>每次只改變一個參數，觀察相鄰亮紋的距離與光強分布。比較條紋示意與實際尺度，留意遠場與小角度近似的適用條件。</p></details>
 
     <script>
         // DOM 元素
