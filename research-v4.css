@@ -47,3 +47,11 @@ body.v4{background:var(--paper);color:var(--ink);font-family:system-ui,"Noto San
 .v4 [hidden]{display:none!important}
 @media(max-width:700px){.archive-columns{grid-template-columns:1fr;gap:24px}.v4 .archive-hero{grid-template-columns:1fr 84px}.v4 #logo-container .logo-circle{width:80px;height:80px}.v4 #crystal-ball{font-size:36px}.v4 #experiment-grid>a{grid-template-columns:52px minmax(0,1fr);gap:8px 12px}.v4 #experiment-grid>a>div:last-child{grid-column:2;grid-row:auto}.archive-nav{gap:12px}.archive-nav strong{width:100%}}
 @media(max-width:700px){.archive-columns>section{grid-column:1!important;grid-row:auto!important}.archive-columns>section.archive-log{order:2}}
+/* Stable catalogue numbers and accessible motion */
+.v4 #experiment-grid>a::before{content:attr(data-experiment);font:12px monospace;color:var(--accent);grid-column:1;grid-row:1;align-self:start;justify-self:center}
+.v4 #experiment-grid>a>div:first-child{grid-column:1;grid-row:2/span 2}
+.v4 #experiment-grid>a h3{grid-row:1}
+.v4 #experiment-grid>a p{grid-row:2}
+.v4 #experiment-grid>a>div:first-child::before{content:none}
+.v4 #archive-results{font:13px monospace;margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){.v4 *, .v4 *::before,.v4 *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
