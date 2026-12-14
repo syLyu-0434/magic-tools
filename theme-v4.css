@@ -160,3 +160,56 @@ body.archive-terminal .tools button{background:var(--surface);color:var(--ink)}
   .v4 .archive-hero h1{max-width:none;font-size:clamp(27px,7vw,42px)}
   .v4 #sidebar{width:min(380px,96vw);padding:18px 16px;gap:16px}
 }
+
+/* Personal homepage: ordinary web typography, useful links, and a quiet archive. */
+body.personal-home{background-image:none}
+.personal-home .archive-nav,.personal-home main{width:min(920px,90%)}
+.personal-home .archive-nav{border-bottom:1px solid var(--line);padding:12px 0;gap:16px}
+.personal-home .archive-nav strong{font-family:inherit;font-size:14px}
+.personal-home .archive-nav a{font-size:13px}
+.personal-home main{padding:26px 0 40px}
+.v4.personal-home .archive-hero{grid-template-columns:minmax(0,1fr) auto;gap:18px;min-height:0;padding:8px 0 22px;border:0;align-items:center}
+.v4.personal-home .archive-hero h1{font:700 clamp(26px,4.1vw,42px)/1.35 system-ui,"Noto Sans TC",sans-serif;max-width:none;letter-spacing:-.035em;margin:6px 0 12px}
+.personal-home .archive-kicker{font:12px/1.5 system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
+.v4.personal-home .archive-hero .hero-lead{font-size:15px;max-width:37em;line-height:1.8}
+.personal-home .hero-visual{min-height:0;border:0;background:transparent;overflow:visible}
+.v4.personal-home .hero-visual #logo-container .logo-circle{width:64px;height:64px}
+.v4.personal-home .hero-visual #crystal-ball{font-size:36px}
+.personal-home .site-edition{font:12px/1.6 ui-monospace,monospace;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:16px}
+.personal-home .archive-columns{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:46px;margin-top:28px;align-items:start}
+.personal-home .archive-columns h2{font:650 19px/1.5 system-ui,sans-serif;margin:0 0 10px}
+.v4.personal-home #tool-grid>a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:15px 0;border-top:1px solid var(--line);align-items:baseline}
+.v4.personal-home #tool-grid>a>div{display:none}
+.v4.personal-home #tool-grid>a h3{font:650 17px/1.5 system-ui,sans-serif;grid-column:1;grid-row:1;color:var(--ink)}
+.v4.personal-home #tool-grid>a p{grid-column:1;grid-row:2;font-size:13px;line-height:1.7}
+.v4.personal-home #tool-grid>a::after{content:"↗";grid-column:2;grid-row:1/span 2;color:var(--muted);font:16px monospace}
+.v4.personal-home #tool-grid>a:hover{background:transparent}
+.v4.personal-home #tool-grid>a:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
+.personal-home .featured-experiment{grid-template-columns:minmax(0,1fr) minmax(90px,.58fr);background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:12px;padding:13px 0;margin:0 0 22px}
+.personal-home .featured-experiment:hover{background:none}
+.personal-home .featured-experiment strong{font:650 18px/1.5 system-ui,sans-serif;margin:3px 0}
+.personal-home .featured-experiment p{font-size:13px;line-height:1.7}
+.personal-home .featured-experiment span{font-size:12px;color:var(--accent)}
+.personal-home .featured-experiment small{font:12px/1.5 system-ui,sans-serif}
+.personal-home .featured-experiment svg{height:76px}
+.v4.personal-home .recent-experiment{border:0;border-bottom:1px solid var(--line);background:none;margin:-15px 0 22px;padding:9px 0}
+.v4.personal-home .archive-log .glass-card{background:transparent;border:0;padding:0}
+.personal-home .archive-log h3{display:none}
+.personal-home .archive-log ul{max-height:none;overflow:visible;padding:0}
+.personal-home .archive-log li{font-size:12px;line-height:1.7;gap:4px;padding:10px 0}
+.personal-home .archive-log li>span:first-child{font-size:11px;color:var(--muted)}
+.v4.personal-home #chaos-btn{background:transparent;color:var(--accent);border:1px solid var(--line);padding:9px 13px;font-size:12px}
+.personal-home footer{letter-spacing:0;text-transform:none;padding:20px 0}
+@media(max-width:700px){
+ .v4.personal-home .archive-nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding:10px 0}
+ .v4.personal-home .archive-nav strong{font-size:13px}
+ .v4.personal-home main{padding:16px 0 30px}
+ .v4.personal-home .archive-hero{grid-template-columns:minmax(0,1fr) 44px;gap:8px;padding:6px 0 15px}
+ .v4.personal-home .archive-hero h1{font-size:clamp(24px,6.4vw,32px)}
+ .v4.personal-home .archive-hero .hero-lead{font-size:14px}
+ .v4.personal-home .hero-visual #logo-container .logo-circle{width:44px;height:44px}
+ .v4.personal-home .hero-visual #crystal-ball{font-size:28px}
+ .personal-home .archive-columns{grid-template-columns:1fr;gap:26px;margin-top:22px}
+ .personal-home .featured-experiment{grid-template-columns:minmax(0,1fr) minmax(90px,.5fr)}
+ .personal-home .archive-log li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px}
+}
