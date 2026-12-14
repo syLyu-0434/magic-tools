@@ -111,6 +111,34 @@ def logistic_test(page, base):
     check(int(page.locator("#gen").inner_text()) > 1, "play/pause")
     page.locator("#defaults").click()
     check(page.locator("#gen").inner_text() == "0", "reset")
+def physical_chaos_test(page, base):
+    wait_ready(page, base, "sim/logistic-map.html")
+    page.locator('[data-pend-drive=".5"]').click()
+    page.locator("#pend-sample").click()
+    check(page.locator("#pend-samples").inner_text() == "81", "stroboscopic sample count")
+    check(float(page.locator("#pend-separation").inner_text()) < 1e-7, "weak drive converges")
+    page.locator('[data-pend-drive="1.2"]').click()
+    page.locator("#pend-sample").click()
+    check(float(page.locator("#pend-separation").inner_text()) > .01, "strong drive separates")
+    check(page.locator("#pend-poincare").is_visible(), "Poincare plot")
+    page.locator("#pend-reset").click()
+    check(page.locator("#pend-samples").inner_text() == "0", "physical reset")
+    page.locator("#pend-step").click()
+    check(abs(float(page.locator("#pend-time").inner_text()) - 3*3.14159265) < .06, "one drive period")
+def contact_test(page, base):
+    wait_ready(page, base, "contact.html")
+    check(page.locator('button[data-email]').get_attribute("data-email") == "41141204s@gmail.com", "contact address")
+    check(page.locator('a[href*="calendly"]').count() == 0, "booking removed")
+def plot_theme_test(page, base):
+    for path in ["sim/atwood.html","sim/elevator.html","sim/taylor-series.html","sim/logistic-map.html","sim/spring.html","sim/projectile-fit.html"]:
+        wait_ready(page, base, path)
+        target = page.locator('[data-theme-plot="true"], .logistic-theme canvas').first
+        check(target.count() == 1, "missing themed plot " + path)
+        before = target.evaluate("el=>getComputedStyle(el).backgroundColor")
+        page.locator("[data-theme-toggle]").click()
+        page.wait_for_function("""old=>{const el=document.querySelector('[data-theme-plot="true"], .logistic-theme canvas');return el&&getComputedStyle(el).backgroundColor!==old}""", arg=before, timeout=3000)
+        page.locator("[data-theme-toggle]").click()
+        page.wait_for_function("""old=>{const el=document.querySelector('[data-theme-plot="true"], .logistic-theme canvas');return el&&getComputedStyle(el).backgroundColor===old}""", arg=before, timeout=3000)
 def life_test(page, base):
     wait_ready(page, base, "sim/game-of-life.html")
     page.locator("#step").click()
@@ -183,7 +211,7 @@ def main():
                 page = context.new_page()
                 for path in PAGES:
                     record(name+" "+path, lambda path=path: smoke(page,base,path,name))
-                for fn in [theme_console_test, lab_test, notes_test, quiz_test, map_test, logistic_test, life_test]:
+                for fn in [theme_console_test, lab_test, notes_test, quiz_test, map_test, logistic_test, physical_chaos_test, contact_test, plot_theme_test, life_test]:
                     record(name+" "+fn.__name__, lambda fn=fn: fn(page,base))
                 context.close()
             for timestamp, expected in [("2026-12-19T15:59:59Z",False),("2026-12-19T16:00:00Z",True),("2026-12-31T15:59:59Z",True),("2026-12-31T16:00:00Z",False),("2027-12-20T00:00:00Z",False)]:
