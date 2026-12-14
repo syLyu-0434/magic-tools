@@ -290,7 +290,7 @@
         // --- DOM ---
         const container = document.getElementById('harmonics-container');
         const canvas = document.getElementById('oscilloscope');
-        const ctx = canvas.getContext('2d');
+        const ctx = magicPlot.context(canvas);
         const btnToggle = document.getElementById('toggleBtn');
         const btnText = document.getElementById('btnText');
         const statusInd = document.getElementById('status-indicator');
