@@ -23,7 +23,7 @@ def check(ok, message):
 def wait_ready(page, base, path):
     response = page.goto(base + path, wait_until="domcontentloaded", timeout=45000)
     check(response is not None and response.ok, "HTTP error: " + path)
-    page.wait_for_function("""() => [...document.querySelectorAll(\'link[rel="stylesheet"][href]\')].filter(e=>new URL(e.href,location.href).origin===location.origin).every(e=>e.sheet!==null)""", timeout=15000)
+    page.wait_for_function("""() => [...document.querySelectorAll('link[rel="stylesheet"][href]')].filter(e=>new URL(e.href,location.href).origin===location.origin).every(e=>e.sheet!==null)""", timeout=15000)
     page.wait_for_timeout(500)
 def smoke(page, base, path, size):
     errors = []
@@ -46,7 +46,7 @@ def smoke(page, base, path, size):
             }))).filter(Boolean);
         }""")
         check(not missing, "missing local assets: " + str(missing))
-        if page.locator(\'script[src$="theme-v4.js"]\').count():
+        if page.locator('script[src$="theme-v4.js"]').count():
             check(page.locator("html").get_attribute("data-theme") in ("light", "dark"), "theme script did not initialize")
         if path == "index.html":
             nav_display = page.locator(".archive-nav").evaluate("el=>getComputedStyle(el).display")
