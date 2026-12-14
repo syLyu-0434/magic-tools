@@ -1,13 +1,13 @@
 """V4 browser smoke and regression checks. Run locally with Playwright and Chromium.
 Use a temporary local origin and a fresh browser context; never change the live site.
 """
-import json, pathlib, subprocess, sys, time, socket, re, traceback
+import json, pathlib, subprocess, sys, os, re, traceback
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = ROOT / "v4-test-results"
-OUT.mkdir(exist_ok=True)
+OUT = pathlib.Path(os.environ.get("V4_TEST_RESULTS", str(ROOT / "v4-test-results"))).resolve()
+OUT.mkdir(parents=True, exist_ok=True)
 PAGES = ["index.html", "lab.html", "notes.html", "teacher-exam.html", "taiwan-map.html", "contact.html", "research-room.html"]
 PAGES += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "sim").glob("*.html"))
 results = []
@@ -23,6 +23,7 @@ def check(ok, message):
 def wait_ready(page, base, path):
     response = page.goto(base + path, wait_until="domcontentloaded", timeout=45000)
     check(response is not None and response.ok, "HTTP error: " + path)
+    page.wait_for_function("""() => [...document.querySelectorAll(\'link[rel="stylesheet"][href]\')].filter(e=>new URL(e.href,location.href).origin===location.origin).every(e=>e.sheet!==null)""", timeout=15000)
     page.wait_for_timeout(500)
 def smoke(page, base, path, size):
     errors = []
@@ -45,6 +46,8 @@ def smoke(page, base, path, size):
             }))).filter(Boolean);
         }""")
         check(not missing, "missing local assets: " + str(missing))
+        if page.locator(\'script[src$="theme-v4.js"]\').count():
+            check(page.locator("html").get_attribute("data-theme") in ("light", "dark"), "theme script did not initialize")
         if path == "index.html":
             nav_display = page.locator(".archive-nav").evaluate("el=>getComputedStyle(el).display")
             check(nav_display in ("flex", "grid"), "V4 navigation stylesheet missing: " + nav_display)
@@ -169,13 +172,10 @@ def date_test(browser, base, timestamp, expected):
         wait_ready(page, base, "sim/game-of-life.html?holiday=1")
         check(page.locator("#holiday").is_visible() == expected, "life holiday date")
 def main():
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
-    server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    base = f"http://127.0.0.1:{port}/"
-    time.sleep(1)
+    server = subprocess.Popen([sys.executable, str(ROOT / "preview.py"), "--no-browser"], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
     try:
+        base = server.stdout.readline().strip()
+        check(re.fullmatch(r"http://127\.0\.0\.1:\d+/", base) is not None, "preview launcher failed to start")
         with sync_playwright() as p:
             browser = p.chromium.launch()
             for name, width, height in [("desktop", 1280, 900), ("mobile", 390, 844)]:
