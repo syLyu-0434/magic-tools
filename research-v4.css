@@ -1,11 +1,11 @@
 /* V4 research archive preview */
 :root{--paper:#f4f1e7;--ink:#203a31;--muted:#52645b;--line:#b6beb0;--accent:#943e2c}
-body.v4{background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans TC",sans-serif}
+body.v4{background:var(--paper);color:var(--ink);font-family:var(--site-sans)}
 .v4 #canvas-bg{opacity:0;pointer-events:none}
 .v4 .archive-nav{width:min(1120px,92%);margin:auto;padding:20px 0;border-bottom:2px solid var(--ink);display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:14px}
 .archive-nav strong{margin-right:auto}.archive-nav a:hover{text-decoration:underline}
 .v4 main{width:min(1120px,92%);max-width:none;padding:36px 0;min-height:0;display:block}
-.v4 main h1,.v4 main h3{color:var(--ink);font-family:Georgia,"Noto Serif TC",serif}
+.v4 main h1,.v4 main h3{color:var(--ink);font-family:var(--site-sans)}
 .v4 main p,.v4 main li,.v4 footer{color:var(--muted)}
 .v4 main .glass-card{background:transparent;backdrop-filter:none;box-shadow:none;border:0;border-radius:0;border-top:1px solid var(--line);transform:none;animation:none}
 .v4 main .glass-card:hover{background:#e7e9dc;box-shadow:none;transform:none}
@@ -21,7 +21,7 @@ body.v4{background:var(--paper);color:var(--ink);font-family:system-ui,"Noto San
 .v4 #logo-container>div:first-child{display:none}
 .v4 #logo-container .logo-circle{background:transparent;border:1px solid var(--line);box-shadow:none;border-radius:0}
 .archive-columns{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;margin-top:32px}
-.archive-columns h2{font-size:24px;font-family:Georgia,serif;margin:0 0 16px}
+.archive-columns h2{font-size:24px;font-family:var(--site-sans);margin:0 0 16px}
 .v4 #tool-grid{display:block;padding:0;max-width:none}
 .v4 #tool-grid>a{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;padding:18px 4px;text-align:left;align-items:center}
 .v4 #tool-grid>a>div:not([class*="blur"]){width:36px;height:36px;margin:0;grid-row:span 2}
@@ -62,7 +62,7 @@ body.v4{background:var(--paper);color:var(--ink);font-family:system-ui,"Noto San
 .v4.archive-room{margin:0 auto;min-height:100dvh}
 .v4.archive-room .bg-glow{display:none}
 .v4.archive-room .room-heading{width:min(1120px,92%);margin:0 auto;padding:24px 0 12px;border-bottom:1px solid var(--line)}
-.v4.archive-room .room-heading h1{color:var(--ink);font-family:Georgia,"Noto Serif TC",serif}
+.v4.archive-room .room-heading h1{color:var(--ink);font-family:var(--site-sans)}
 .v4.archive-room .room-heading p{color:var(--muted)}
 .v4.archive-room .nav-btn,.v4.archive-room .back-btn{border:1px solid var(--line);border-radius:4px;color:var(--ink);background:transparent;box-shadow:none;backdrop-filter:none}
 .v4.archive-room .nav-btn:hover,.v4.archive-room .back-btn:hover{background:#e7e9dc;transform:none}
@@ -79,7 +79,7 @@ body.v4{background:var(--paper);color:var(--ink);font-family:system-ui,"Noto San
 .v4.archive-notes #post-list [class*="text-slate"],.v4.archive-notes #post-content [class*="text-slate"]{color:var(--muted)}
 .v4.archive-notes #post-list h3,.v4.archive-notes #post-content h2{color:var(--ink)}
 .v4.archive-notes #post-list .tag{color:var(--ink);background:#ebe8db}
-.v4.archive-contact main h2{color:var(--ink);text-align:left;font-family:Georgia,"Noto Serif TC",serif}
+.v4.archive-contact main h2{color:var(--ink);text-align:left;font-family:var(--site-sans)}
 .v4.archive-contact main>.grid{display:block;max-width:820px}
 .v4.archive-contact main .glass-card{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px 18px;align-items:center;justify-items:start;text-align:left;height:auto;padding:24px 12px;width:100%}
 .v4.archive-contact main .glass-card>div:first-child{display:none}
