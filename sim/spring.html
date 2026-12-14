@@ -242,7 +242,7 @@
     <script>
         // DOM
         const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
+        const ctx = magicPlot.context(canvas);
         
         // 物理狀態
         let params = { m: 1, k: 25, b: 0.5, x0: 0.5, v0: 0 };
@@ -468,11 +468,11 @@
         };
 
         function initPlots() {
-            Plotly.newPlot('plot-xt', [{
+            magicPlot.newPlot('plot-xt', [{
                 x: [], y: [], type: 'scatter', mode: 'lines', line: { color: '#f472b6', width: 2 }
             }], { ...commonLayout, title: '位置-時間圖 (x-t)', xaxis: { title: 't (s)' }, yaxis: { title: 'x (m)' } }, plotConfig);
 
-            Plotly.newPlot('plot-phase', [
+            magicPlot.newPlot('plot-phase', [
                 {
                     x: [], y: [], type: 'scatter', mode: 'lines', 
                     line: { color: '#60a5fa', width: 2 },
@@ -534,6 +534,8 @@
         updatePlayButton();
         requestAnimationFrame(loop);
 
-    </script>
+    
+window.addEventListener("magic-theme-change",render);
+</script>
 </body>
 </html>
