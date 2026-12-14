@@ -59,7 +59,7 @@ canvas{display:block;width:100%;border:1px solid #334155;background:#020617;bord
 <script>
 "use strict";
 const $=id=>document.getElementById(id), RAD=Math.PI/180, DEG=180/Math.PI;
-const scene=$("scene"),graph=$("graph"),ctx=scene.getContext("2d"),gc=graph.getContext("2d");
+const scene=$("scene"),graph=$("graph"),ctx=magicPlot.context(scene),gc=magicPlot.context(graph);
 const STEP=1/240, WINDOW=12;let state,history=[],running=false,last=null,accumulator=0;
 function parameters(){return {theta0:+$("angle").value*RAD,L:+$("length").value,g:+$("gravity").value}}
 function agm(a,b){for(let i=0;i<30&&Math.abs(a-b)>1e-15;i++){let nextA=(a+b)/2,nextB=Math.sqrt(a*b);a=nextA;b=nextB}return (a+b)/2}
@@ -105,5 +105,7 @@ $("play").addEventListener("click",()=>{if(running){pause()}else{running=true;la
 $("reset").addEventListener("click",()=>{pause();reset()});for(const id of ["angle","length","gravity"])$(id).addEventListener("input",()=>{pause();reset()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});window.addEventListener("resize",render);
 reset();requestAnimationFrame(frame);
+
+window.addEventListener("magic-theme-change",render);
 </script>
 </body></html>
