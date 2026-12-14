@@ -226,7 +226,7 @@
     <script>
         // DOM 元素
         const canvas = document.getElementById("canvas");
-        const ctx = canvas.getContext("2d");
+        const ctx = magicPlot.context(canvas);
         const patternCanvas = document.getElementById("interference-pattern");
         const ctxPattern = patternCanvas.getContext("2d");
         const coordBox = document.getElementById("coord-box");
@@ -427,6 +427,8 @@
 
         resizeCanvases();
         draw();
-    </script>
+    
+window.addEventListener("magic-theme-change",draw);
+</script>
 </body>
 </html>
