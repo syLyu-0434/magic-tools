@@ -1,0 +1,33 @@
+/* Driven damped pendulum: dimensionless time tau, RK4, exactly periodic sampling. */
+(()=>{"use strict";
+const $=id=>document.getElementById(id), T=3*Math.PI, N=480, h=T/N, q=.5, Omega=2/3;
+const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
+function rk4(s,t,A,dt=h){
+ const f=(y,z)=>[y[1],-q*y[1]-Math.sin(y[0])+A*Math.cos(Omega*z)];
+ const plus=(y,k,d)=>[y[0]+d*k[0],y[1]+d*k[1]];
+ const k1=f(s,t),k2=f(plus(s,k1,dt/2),t+dt/2),k3=f(plus(s,k2,dt/2),t+dt/2),k4=f(plus(s,k3,dt),t+dt);
+ return [wrap(s[0]+dt*(k1[0]+2*k2[0]+2*k3[0]+k4[0])/6),s[1]+dt*(k1[1]+2*k2[1]+2*k3[1]+k4[1])/6];
+}
+const amplitude=$("pend-drive"),eps=$("pend-epsilon");
+let a,b,steps,points,history,running=false,previous=null,acc=0;
+const palette=()=>{const s=getComputedStyle(document.documentElement);return {paper:s.getPropertyValue("--surface").trim(),ink:s.getPropertyValue("--ink").trim(),muted:s.getPropertyValue("--muted").trim(),line:s.getPropertyValue("--line").trim(),red:s.getPropertyValue("--accent").trim(),blue:document.documentElement.dataset.theme==="dark"?"#93c5fd":"#185b91"}};
+function setup(id){const c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2),ctx=c.getContext("2d");c.width=Math.max(1,Math.round(w*d));c.height=Math.max(1,Math.round(h*d));ctx.setTransform(d,0,0,d,0,0);return {ctx,w,h}}
+function line(ctx,x,y,X,Y,c,width=1){ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=width;ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+function scene(p){const {ctx,w,h}=setup("pend-scene");if(!w)return;const L=Math.min(w*.22,h*.33),y=h*.49;
+ [a,b].forEach((s,i)=>{const x=w*(i?.75:.25),X=x+L*Math.sin(s[0]),Y=y+L*Math.cos(s[0]),color=i?p.red:p.blue;
+ line(ctx,x-L*.45,y,x+L*.45,y,p.line,3);line(ctx,x,y,X,Y,color,2.5);ctx.beginPath();ctx.fillStyle=color;ctx.arc(X,Y,10,0,Math.PI*2);ctx.fill();ctx.fillStyle=p.muted;ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText(i?"B":"A",x,20);ctx.fillText((s[0]*180/Math.PI).toFixed(1)+"°",x,h-12);
+ });ctx.textAlign="left";
+}
+function plot(id,p,xmin,xmax,ymin,ymax,xlabel,ylabel,fn){const {ctx,w,h}=setup(id);if(!w)return;const l=48,r=w-12,t=12,b=h-32,X=x=>l+(x-xmin)/(xmax-xmin)*(r-l),Y=y=>b-(y-ymin)/(ymax-ymin)*(b-t);ctx.font="11px monospace";ctx.fillStyle=p.muted;
+ for(let i=0;i<=4;i++){const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;line(ctx,X(x),t,X(x),b,p.line);line(ctx,l,Y(y),r,Y(y),p.line);ctx.textAlign="right";ctx.fillText(y.toFixed(1),l-5,Y(y)+3);ctx.textAlign="center";ctx.fillText(x.toFixed(1),X(x),b+13)}
+ ctx.fillStyle=p.ink;ctx.fillText(xlabel,(l+r)/2,h-3);ctx.textAlign="left";ctx.fillText(ylabel,l+3,t+10);ctx.save();ctx.beginPath();ctx.rect(l,t,r-l,b-t);ctx.clip();fn(ctx,X,Y);ctx.restore();}
+function draw(){const p=palette();scene(p);const end=steps*h,start=Math.max(0,end-15);plot("pend-history",p,start,Math.max(start+1,end),-Math.PI,Math.PI,"τ","θ (rad)",(ctx,X,Y)=>{for(const [idx,color] of [[1,p.blue],[2,p.red]]){let last=null;for(const row of history){if(row[0]<start)continue;if(last&&Math.abs(row[idx]-last[idx])<Math.PI)line(ctx,X(last[0]),Y(last[idx]),X(row[0]),Y(row[idx]),color,1.5);last=row}}});
+ const max=Math.max(2,...points.map(x=>Math.abs(x[1])))*1.1;plot("pend-poincare",p,-Math.PI,Math.PI,-max,max,"θ (rad)","dθ/dτ",(ctx,X,Y)=>{ctx.fillStyle=p.blue;for(const [x,y] of points){ctx.beginPath();ctx.arc(X(x),Y(y),2,0,2*Math.PI);ctx.fill()}});
+ $("pend-time").textContent=(steps*h).toFixed(1);$("pend-separation").textContent=Math.hypot(wrap(a[0]-b[0]),a[1]-b[1]).toExponential(2);$("pend-samples").textContent=points.length;$("pend-drive-value").value=(+amplitude.value).toFixed(2);$("pend-epsilon-value").value=(+eps.value).toExponential(1);
+}
+function advance(n){for(let i=0;i<n;i++){const t=steps*h,A=+amplitude.value;a=rk4(a,t,A);b=rk4(b,t,A);steps++;if(steps%8===0){history.push([steps*h,a[0],b[0]]);if(history.length>300)history.shift()}if(steps%N===0&&steps>=20*N){points.push(a.slice());if(points.length>300)points.shift()}}}
+function setRunning(value){running=value;previous=null;acc=0;$("pend-play").textContent=value?"暫停":"播放";$("pend-play").setAttribute("aria-pressed",String(value))}
+function reset(){setRunning(false);a=[.2,0];b=[.2+Number(eps.value),0];steps=0;points=[];history=[[0,a[0],b[0]]];draw()}
+function loop(now){if(running){if(previous!==null){acc+=Math.min(.05,(now-previous)/1000)*8;const n=Math.min(60,Math.floor(acc/h));if(n){advance(n);acc-=n*h;draw()}}previous=now}requestAnimationFrame(loop)}
+$("pend-play").onclick=()=>setRunning(!running);$("pend-step").onclick=()=>{setRunning(false);advance(N);draw()};$("pend-sample").onclick=()=>{setRunning(false);advance(100*N);draw()};$("pend-reset").onclick=reset;amplitude.oninput=reset;eps.oninput=reset;document.querySelectorAll("[data-pend-drive]").forEach(btn=>btn.onclick=()=>{amplitude.value=btn.dataset.pendDrive;reset()});window.addEventListener("magic-theme-change",draw);window.addEventListener("resize",draw);document.addEventListener("visibilitychange",()=>{if(document.hidden)setRunning(false)});reset();requestAnimationFrame(loop);
+})();
