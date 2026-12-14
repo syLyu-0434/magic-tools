@@ -122,7 +122,7 @@
             </a>
             <div>
                 <h1 class="text-2xl md:text-4xl font-black text-white tracking-tight flex items-center gap-3">
-                    <span class="text-cyan-400">📚</span> 教師檢定考刷題
+                    教師檢定考刷題
                 </h1>
                 <p id="subjectSubtitle" class="hidden"></p>
                 <div class="mt-3 max-w-3xl rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-xs md:text-sm text-slate-400 leading-relaxed">
@@ -183,7 +183,7 @@
                     </div>
 
                     <button id="startBtn" class="w-full py-4 rounded-xl font-black text-lg transition bg-cyan-500 text-slate-900 hover:bg-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.5)] mb-4">
-                        🚀 開始測驗
+                        開始測驗
                     </button>
 
                     <button id="resetBtn" class="w-full py-3 rounded-xl font-bold transition border border-red-500/30 text-red-400 hover:bg-red-500/20 flex items-center justify-center gap-2">
@@ -200,7 +200,7 @@
                     </div>
                     
                     <button id="submitBtn" class="w-full py-4 rounded-xl font-black text-lg transition bg-emerald-500 text-slate-900 hover:bg-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.5)] mb-3">
-                        📝 批次交卷
+                        批次交卷
                     </button>
                     <button id="abortBtn" class="w-full py-3 rounded-xl font-bold transition border border-red-500/30 text-red-400 hover:bg-red-500/20">
                         中斷測驗
@@ -849,7 +849,7 @@
         document.getElementById('submitBtn').onclick = submitTest;
         document.getElementById('abortBtn').onclick = abortTest;
         document.getElementById("resetBtn").onclick = () => {
-            if (confirm("⚠️ 確定要清除所有作答紀錄與星號嗎？\n這將會重置你的所有心血。")) {
+            if (confirm("確定要清除所有作答紀錄與星號嗎？\n這將會重置你的所有心血。")) {
                 progress = { records: {} };
                 saveProgress();
                 updateUI();
