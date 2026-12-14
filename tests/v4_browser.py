@@ -113,6 +113,12 @@ def logistic_test(page, base):
     check(page.locator("#gen").inner_text() == "0", "reset")
 def physical_chaos_test(page, base):
     wait_ready(page, base, "sim/logistic-map.html")
+    check(page.locator("#pend-reference-count").inner_text() == "241", "Poincare reference available on entry")
+    check(page.locator("#pend-samples").inner_text() == "0", "live simulation remains at initial state")
+    for _ in range(2):
+        check(page.locator("#pend-poincare").evaluate("""el=>{const d=el.getContext('2d').getImageData(0,0,el.width,el.height).data;let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>100&&d[i+2]>d[i]+30&&d[i+2]>d[i+1]+15)n++}return n>20}"""), "Poincare data points actually drawn")
+        page.screenshot(path=str(OUT / ("poincare-"+str(page.viewport_size["width"])+"-"+page.locator("html").get_attribute("data-theme")+".png")), animations="disabled")
+        page.locator("[data-theme-toggle]").click()
     page.locator('[data-pend-drive=".5"]').click()
     page.locator("#pend-sample").click()
     check(page.locator("#pend-samples").inner_text() == "81", "stroboscopic sample count")
@@ -125,6 +131,14 @@ def physical_chaos_test(page, base):
     check(page.locator("#pend-samples").inner_text() == "0", "physical reset")
     page.locator("#pend-step").click()
     check(abs(float(page.locator("#pend-time").inner_text()) - 3*3.14159265) < .06, "one drive period")
+def quiz_contrast_test(page, base):
+    wait_ready(page, base, "teacher-exam.html")
+    for _ in range(2):
+        button = page.locator("#startBtn")
+        check(button.inner_text().find("開始測驗") >= 0, "start label")
+        ratio = button.evaluate("""el=>{const s=getComputedStyle(el);const lum=c=>{const rgb=c.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};const a=lum(s.color),b=lum(s.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}""")
+        check(ratio >= 4.5, "start button contrast " + str(ratio))
+        page.locator("[data-theme-toggle]").click()
 def contact_test(page, base):
     wait_ready(page, base, "contact.html")
     check(page.locator('button[data-email]').get_attribute("data-email") == "41141204s@gmail.com", "contact address")
@@ -211,7 +225,7 @@ def main():
                 page = context.new_page()
                 for path in PAGES:
                     record(name+" "+path, lambda path=path: smoke(page,base,path,name))
-                for fn in [theme_console_test, lab_test, notes_test, quiz_test, map_test, logistic_test, physical_chaos_test, contact_test, plot_theme_test, life_test]:
+                for fn in [theme_console_test, lab_test, notes_test, quiz_test, map_test, logistic_test, physical_chaos_test, quiz_contrast_test, contact_test, plot_theme_test, life_test]:
                     record(name+" "+fn.__name__, lambda fn=fn: fn(page,base))
                 context.close()
             for timestamp, expected in [("2026-12-19T15:59:59Z",False),("2026-12-19T16:00:00Z",True),("2026-12-31T15:59:59Z",True),("2026-12-31T16:00:00Z",False),("2027-12-20T00:00:00Z",False)]:
