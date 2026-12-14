@@ -91,7 +91,7 @@ canvas{display:block;width:100%;background:#020617;border:1px solid #334155;bord
 const $ = id => document.getElementById(id);
 const ids = ["mass","force","muS","muK"];
 const scene = $("scene"), graph = $("graph");
-const ctx = scene.getContext("2d"), gc = graph.getContext("2d");
+const ctx = magicPlot.context(scene), gc = magicPlot.context(graph);
 let time = 0, running = false, previousFrame = null;
 function dynamics(m,F,muS,muK,g){
   const N = m*g, threshold = muS*N;
@@ -218,6 +218,8 @@ function frame(stamp){
   previousFrame=stamp;requestAnimationFrame(frame);
 }
 draw();requestAnimationFrame(frame);
+
+window.addEventListener("magic-theme-change",draw);
 </script>
 </body>
 </html>
