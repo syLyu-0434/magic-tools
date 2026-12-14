@@ -59,7 +59,7 @@
 
 如果你發現了空間裂縫 (Bug)，或是想交流魔法心得：
 
-Email: sylue200493@gmail.com
+Email: 41141204s@gmail.com
 
 GitHub: @syLyu-0434
 
