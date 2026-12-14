@@ -18,12 +18,25 @@ function scene(p){const {ctx,w,h}=setup("pend-scene");if(!w)return;const L=Math.
  line(ctx,x-L*.45,y,x+L*.45,y,p.line,3);line(ctx,x,y,X,Y,color,2.5);ctx.beginPath();ctx.fillStyle=color;ctx.arc(X,Y,10,0,Math.PI*2);ctx.fill();ctx.fillStyle=p.muted;ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText(i?"B":"A",x,20);ctx.fillText((s[0]*180/Math.PI).toFixed(1)+"°",x,h-12);
  });ctx.textAlign="left";
 }
-function plot(id,p,xmin,xmax,ymin,ymax,xlabel,ylabel,fn){const {ctx,w,h}=setup(id);if(!w)return;const l=48,r=w-12,t=12,b=h-32,X=x=>l+(x-xmin)/(xmax-xmin)*(r-l),Y=y=>b-(y-ymin)/(ymax-ymin)*(b-t);ctx.font="11px monospace";ctx.fillStyle=p.muted;
- for(let i=0;i<=4;i++){const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;line(ctx,X(x),t,X(x),b,p.line);line(ctx,l,Y(y),r,Y(y),p.line);ctx.textAlign="right";ctx.fillText(y.toFixed(1),l-5,Y(y)+3);ctx.textAlign="center";ctx.fillText(x.toFixed(1),X(x),b+13)}
+function plot(id,p,xmin,xmax,ymin,ymax,xlabel,ylabel,fn){const {ctx,w,h}=setup(id);if(!w)return;const l=48,r=w-12,t=12,b=h-32,X=x=>l+(x-xmin)/(xmax-xmin)*(r-l),Y=y=>b-(y-ymin)/(ymax-ymin)*(b-t);ctx.font="11px system-ui, sans-serif";ctx.fillStyle=p.muted;const format=(v,span)=>{const digits=Math.max(1,Math.min(5,Math.ceil(-Math.log10(span/4))+1));return (Math.abs(v)<.5*10**(-digits)?0:v).toFixed(digits)};
+ for(let i=0;i<=4;i++){const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;line(ctx,X(x),t,X(x),b,p.line);line(ctx,l,Y(y),r,Y(y),p.line);ctx.textAlign="right";ctx.fillText(format(y,ymax-ymin),l-5,Y(y)+3);ctx.textAlign="center";ctx.fillText(format(x,xmax-xmin),X(x),b+13)}
  ctx.fillStyle=p.ink;ctx.fillText(xlabel,(l+r)/2,h-3);ctx.textAlign="left";ctx.fillText(ylabel,l+3,t+10);ctx.save();ctx.beginPath();ctx.rect(l,t,r-l,b-t);ctx.clip();fn(ctx,X,Y);ctx.restore();}
+// Fit the union of reference and live samples with padding and a nonzero minimum span.
+function fitAxis(values,minSpan=.2){
+ let lo=Infinity,hi=-Infinity;
+ for(const x of values){if(Number.isFinite(x)){lo=Math.min(lo,x);hi=Math.max(hi,x)}}
+ if(!Number.isFinite(lo))return [-1,1];
+ const mid=(lo+hi)/2,span=Math.max(hi-lo,minSpan),raw=span*1.16/4;
+ const power=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(x=>x*power).find(x=>x>=raw);
+ return [Math.floor((mid-span*.58)/step)*step,Math.ceil((mid+span*.58)/step)*step];
+}
+function fitSection(reference,live){
+ const all=[...reference,...live].filter(([x,y])=>Number.isFinite(x)&&Number.isFinite(y));
+ return [...fitAxis(all.map(p=>p[0])),...fitAxis(all.map(p=>p[1]))];
+}
 function referenceSection(){const A=+amplitude.value;if(A===referenceDrive)return;let s=[.2,0],out=[];for(let n=0;n<260*N;n++){s=rk4(s,n*h,A);if((n+1)%N===0&&n+1>=20*N)out.push(s.slice())}reference=out;referenceDrive=A}
 function draw(){const p=palette();scene(p);const end=steps*h,start=Math.max(0,end-15);plot("pend-history",p,start,Math.max(start+1,end),-Math.PI,Math.PI,"τ","θ (rad)",(ctx,X,Y)=>{for(const [idx,color] of [[1,p.blue],[2,p.red]]){let last=null;for(const row of history){if(row[0]<start)continue;if(last&&Math.abs(row[idx]-last[idx])<Math.PI)line(ctx,X(last[0]),Y(last[idx]),X(row[0]),Y(row[idx]),color,1.5);last=row}}});
- const max=Math.max(2,...reference.map(x=>Math.abs(x[1])),...points.map(x=>Math.abs(x[1])))*1.1;plot("pend-poincare",p,-Math.PI,Math.PI,-max,max,"θ (rad)","dθ/dτ",(ctx,X,Y)=>{ctx.fillStyle=p.blue;ctx.globalAlpha=.8;for(const [x,y] of reference){ctx.beginPath();ctx.arc(X(x),Y(y),2.7,0,2*Math.PI);ctx.fill()}ctx.globalAlpha=1;ctx.fillStyle=p.red;for(const [x,y] of points){ctx.beginPath();ctx.arc(X(x),Y(y),2.5,0,2*Math.PI);ctx.fill()}});$("pend-reference-count").textContent=reference.length;
+ const bounds=fitSection(reference,points);const [xmin,xmax,ymin,ymax]=bounds;const chart=$("pend-poincare");chart.dataset.bounds=JSON.stringify(bounds);chart.dataset.allPointsInView=String([...reference,...points].every(([x,y])=>x>xmin&&x<xmax&&y>ymin&&y<ymax));plot("pend-poincare",p,...bounds,"θ (rad)","dθ/dτ",(ctx,X,Y)=>{ctx.fillStyle=p.blue;ctx.globalAlpha=.8;for(const [x,y] of reference){ctx.beginPath();ctx.arc(X(x),Y(y),2.7,0,2*Math.PI);ctx.fill()}ctx.globalAlpha=1;ctx.fillStyle=p.red;for(const [x,y] of points){ctx.beginPath();ctx.arc(X(x),Y(y),2.5,0,2*Math.PI);ctx.fill()}});$("pend-reference-count").textContent=reference.length;
  $("pend-time").textContent=(steps*h).toFixed(1);$("pend-separation").textContent=Math.hypot(wrap(a[0]-b[0]),a[1]-b[1]).toExponential(2);$("pend-samples").textContent=points.length;$("pend-drive-value").value=(+amplitude.value).toFixed(2);$("pend-epsilon-value").value=(+eps.value).toExponential(1);
 }
 function advance(n){for(let i=0;i<n;i++){const t=steps*h,A=+amplitude.value;a=rk4(a,t,A);b=rk4(b,t,A);steps++;if(steps%8===0){history.push([steps*h,a[0],b[0]]);if(history.length>300)history.shift()}if(steps%N===0&&steps>=20*N){points.push(a.slice());if(points.length>300)points.shift()}}}
