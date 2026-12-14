@@ -30,7 +30,11 @@ jobs:
           test -s /tmp/v4-preview/research-v4.css
           test -s /tmp/v4-preview/theme-v4.css
           test -s /tmp/v4-preview/theme-v4.js
+          test -s /tmp/v4-preview/preview.py
+          test -s /tmp/v4-preview/OPEN-PREVIEW.cmd
       - name: Browser regression checks on extracted preview
+        env:
+          V4_TEST_RESULTS: /tmp/v4-browser-results
         run: |
           cd /tmp/v4-preview
           python tests/v4_browser.py
@@ -38,7 +42,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: magic-tools-v4-preview
-          path: magic-tools-v4-preview.zip
+          path: /tmp/v4-preview/
           if-no-files-found: error
           retention-days: 14
       - name: Upload browser diagnostics
@@ -46,6 +50,6 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: v4-browser-results
-          path: /tmp/v4-preview/v4-test-results/
+          path: /tmp/v4-browser-results/
           if-no-files-found: warn
           retention-days: 14
