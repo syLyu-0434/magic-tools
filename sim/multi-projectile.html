@@ -267,7 +267,7 @@
 
     <script>
         const canvas = document.getElementById("canvas");
-        const ctx = canvas.getContext("2d");
+        const ctx = magicPlot.context(canvas);
         const resultsEl = document.getElementById("results");
         const cursorInfo = document.getElementById("cursorInfo");
         const countSlider = document.getElementById("count");
@@ -632,6 +632,8 @@
         // 初始化
         resizeCanvas();
         resetSimulation();
-    </script>
+    
+window.addEventListener("magic-theme-change",render);
+</script>
 </body>
 </html>
