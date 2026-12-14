@@ -91,7 +91,7 @@ canvas{display:block;width:100%;background:#020617;border:1px solid #334155;bord
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const scene=$("scene"),graph=$("graph"),sc=scene.getContext("2d"),gc=graph.getContext("2d");
+const scene=$("scene"),graph=$("graph"),sc=magicPlot.context(scene),gc=magicPlot.context(graph);
 const travel=1, maxTime=5;
 let playing=false,previous=null;
 function physics(m1,m2,g){
@@ -207,6 +207,8 @@ $("time").addEventListener("input",()=>{pause();render();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
 window.addEventListener("resize",render);
 render();
+
+window.addEventListener("magic-theme-change",render);
 </script>
 </body>
 </html>
