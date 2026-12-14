@@ -117,7 +117,7 @@ def physical_chaos_test(page, base):
     check(page.locator("#pend-samples").inner_text() == "0", "live simulation remains at initial state")
     for _ in range(2):
         check(page.locator("#pend-poincare").evaluate("""el=>{const d=el.getContext('2d').getImageData(0,0,el.width,el.height).data;let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>100&&d[i+2]>d[i]+30&&d[i+2]>d[i+1]+15)n++}return n>20}"""), "Poincare data points actually drawn")
-        page.screenshot(path=str(OUT / ("poincare-"+str(page.viewport_size["width"])+"-"+page.locator("html").get_attribute("data-theme")+".png")), animations="disabled")
+        page.locator('#pend-poincare').screenshot(path=str(OUT / ("poincare-"+str(page.viewport_size["width"])+"-"+page.locator("html").get_attribute("data-theme")+".png")), animations="disabled")
         page.locator("[data-theme-toggle]").click()
     page.locator('[data-pend-drive=".5"]').click()
     page.locator("#pend-sample").click()
