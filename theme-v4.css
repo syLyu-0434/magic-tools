@@ -222,3 +222,12 @@ body.personal-home{background-image:none}
 [data-theme="light"] .exp-v4 :is(.glass-panel,.panel,.card):has([data-theme-plot="true"]) .legend span{color:inherit}
 [data-theme="light"] .exp-v4 .canvas-container:has([data-theme-plot="true"]){background:var(--surface);border-color:var(--line)}
 .logistic-theme .pend-lab canvas{background:var(--surface);border-color:var(--line)}
+
+/* Primary actions use an explicit foreground, independent of generic slate text. */
+.v4.archive-quiz .glass-panel button:is(#startBtn,.bg-cyan-600,.bg-cyan-500,.bg-emerald-500),
+.v4.archive-quiz #quiz-screen button:is(.bg-cyan-600,.bg-cyan-500,.bg-emerald-500){
+ background:var(--ink);color:var(--on-ink);border-color:var(--ink);box-shadow:none;
+}
+.v4.archive-quiz .glass-panel button:is(#startBtn,.bg-cyan-600,.bg-cyan-500,.bg-emerald-500) :is(span,i),
+.v4.archive-quiz #quiz-screen button:is(.bg-cyan-600,.bg-cyan-500,.bg-emerald-500) :is(span,i){color:inherit}
+.v4.archive-quiz #startBtn:hover{background:var(--ink);color:var(--on-ink);opacity:.88}
