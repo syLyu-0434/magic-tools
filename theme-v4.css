@@ -1,12 +1,12 @@
 /* V4 day/night shared tokens and independent control console. */
 :root{--paper:#f4f1e7;--ink:#203a31;--muted:#52645b;--line:#b6beb0;--accent:#943e2c;--surface:#fffcf4;--subtle:#e9e9db;--on-ink:#fffdf6;--gridline:#203a3109;--console:#e9e6d8;--focus:#943e2c}
 :root[data-theme="dark"]{--paper:#101b18;--ink:#e4eddf;--muted:#a4b9ab;--line:#405b50;--accent:#efad88;--surface:#192b25;--subtle:#233a31;--on-ink:#14251e;--gridline:#b6ddbd0b;--console:#14251f;--focus:#f3c58e}
-[data-theme-toggle],[data-theme-select]{font:600 12px/1.4 system-ui,sans-serif;min-height:38px;min-width:76px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:3px;cursor:pointer;white-space:nowrap;vertical-align:middle}
+[data-theme-toggle],[data-theme-select]{font:600 12px/1.4 var(--site-sans);min-height:38px;min-width:76px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:3px;cursor:pointer;white-space:nowrap;vertical-align:middle}
 [data-theme-toggle]:hover,[data-theme-select]:hover{background:var(--subtle)}
 [data-theme-select][aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 [data-theme-toggle]:focus-visible,[data-theme-select]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .v4 .archive-nav{gap:16px}
-.v4 .archive-nav strong{font-family:Georgia,"Noto Serif TC",serif;font-size:17px}
+.v4 .archive-nav strong{font-family:var(--site-sans);font-size:17px}
 .v4 .archive-nav a{color:var(--ink)}
 .v4 .archive-nav [data-theme-toggle]{margin-left:auto}
 .v4 .archive-nav #menu-btn{margin-left:0;display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:13px;background:var(--ink);color:var(--on-ink);border-radius:3px;padding:9px 12px}
@@ -34,7 +34,7 @@
 .v4 #overlay{z-index:60;backdrop-filter:blur(2px)}
 .v4.sidebar-open{overflow:hidden}
 .console-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px}
-.console-head h2{font:700 26px/1.2 Georgia,"Noto Serif TC",serif;margin:5px 0}
+.console-head h2{font:700 26px/1.2 var(--site-sans);margin:5px 0}
 .console-kicker,.console-label{font:11px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .console-close{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);font-size:25px;line-height:1;color:var(--ink);cursor:pointer;border-radius:3px}
 .console-status{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:12px ui-monospace,monospace;color:var(--muted)}
@@ -61,10 +61,10 @@
 .hero-caption{position:absolute;bottom:8px;left:10px;font:10px monospace;color:var(--muted)}
 .research-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:16px 0;gap:12px}
 .research-metrics div{border-left:1px solid var(--line);padding-left:14px;min-width:0}
-.research-metrics strong{display:block;color:var(--ink);font:clamp(24px,4vw,38px)/1 Georgia,serif}
+.research-metrics strong{display:block;color:var(--ink);font:clamp(24px,4vw,38px)/1 var(--site-sans)}
 .research-metrics small{font-size:12px;color:var(--muted)}
 .featured-experiment{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr);gap:20px;align-items:center;padding:18px;border:1px solid var(--line);background:var(--surface);margin-top:24px;color:var(--ink)}
-.featured-experiment strong{display:block;font:700 24px/1.25 Georgia,"Noto Serif TC",serif;margin:8px 0}
+.featured-experiment strong{display:block;font:700 24px/1.25 var(--site-sans);margin:8px 0}
 .featured-experiment small{color:var(--accent);font:11px monospace}.featured-experiment p{font-size:14px}
 .featured-experiment svg{width:100%;height:110px;color:var(--ink)}
 .featured-experiment:hover{background:var(--subtle)}
@@ -169,28 +169,28 @@ body.personal-home{background-image:none}
 .personal-home .archive-nav a{font-size:13px}
 .personal-home main{padding:26px 0 40px}
 .v4.personal-home .archive-hero{grid-template-columns:minmax(0,1fr) auto;gap:18px;min-height:0;padding:8px 0 22px;border:0;align-items:center}
-.v4.personal-home .archive-hero h1{font:700 clamp(26px,4.1vw,42px)/1.35 system-ui,"Noto Sans TC",sans-serif;max-width:none;letter-spacing:-.035em;margin:6px 0 12px}
-.personal-home .archive-kicker{font:12px/1.5 system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
+.v4.personal-home .archive-hero h1{font:700 clamp(26px,4.1vw,42px)/1.35 var(--site-sans);max-width:none;letter-spacing:-.035em;margin:6px 0 12px}
+.personal-home .archive-kicker{font:12px/1.5 var(--site-sans);letter-spacing:0;color:var(--muted)}
 .v4.personal-home .archive-hero .hero-lead{font-size:15px;max-width:37em;line-height:1.8}
 .personal-home .hero-visual{min-height:0;border:0;background:transparent;overflow:visible}
 .v4.personal-home .hero-visual #logo-container .logo-circle{width:64px;height:64px}
 .v4.personal-home .hero-visual #crystal-ball{font-size:36px}
 .personal-home .site-edition{font:12px/1.6 ui-monospace,monospace;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:16px}
 .personal-home .archive-columns{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:46px;margin-top:28px;align-items:start}
-.personal-home .archive-columns h2{font:650 19px/1.5 system-ui,sans-serif;margin:0 0 10px}
+.personal-home .archive-columns h2{font:650 19px/1.5 var(--site-sans);margin:0 0 10px}
 .v4.personal-home #tool-grid>a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:15px 0;border-top:1px solid var(--line);align-items:baseline}
 .v4.personal-home #tool-grid>a>div{display:none}
-.v4.personal-home #tool-grid>a h3{font:650 17px/1.5 system-ui,sans-serif;grid-column:1;grid-row:1;color:var(--ink)}
+.v4.personal-home #tool-grid>a h3{font:650 17px/1.5 var(--site-sans);grid-column:1;grid-row:1;color:var(--ink)}
 .v4.personal-home #tool-grid>a p{grid-column:1;grid-row:2;font-size:13px;line-height:1.7}
 .v4.personal-home #tool-grid>a::after{content:"↗";grid-column:2;grid-row:1/span 2;color:var(--muted);font:16px monospace}
 .v4.personal-home #tool-grid>a:hover{background:transparent}
 .v4.personal-home #tool-grid>a:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
 .personal-home .featured-experiment{grid-template-columns:minmax(0,1fr) minmax(90px,.58fr);background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:12px;padding:13px 0;margin:0 0 22px}
 .personal-home .featured-experiment:hover{background:none}
-.personal-home .featured-experiment strong{font:650 18px/1.5 system-ui,sans-serif;margin:3px 0}
+.personal-home .featured-experiment strong{font:650 18px/1.5 var(--site-sans);margin:3px 0}
 .personal-home .featured-experiment p{font-size:13px;line-height:1.7}
 .personal-home .featured-experiment span{font-size:12px;color:var(--accent)}
-.personal-home .featured-experiment small{font:12px/1.5 system-ui,sans-serif}
+.personal-home .featured-experiment small{font:12px/1.5 var(--site-sans)}
 .personal-home .featured-experiment svg{height:76px}
 .v4.personal-home .recent-experiment{border:0;border-bottom:1px solid var(--line);background:none;margin:-15px 0 22px;padding:9px 0}
 .v4.personal-home .archive-log .glass-card{background:transparent;border:0;padding:0}
@@ -231,3 +231,12 @@ body.personal-home{background-image:none}
 .v4.archive-quiz .glass-panel button:is(#startBtn,.bg-cyan-600,.bg-cyan-500,.bg-emerald-500) :is(span,i),
 .v4.archive-quiz #quiz-screen button:is(.bg-cyan-600,.bg-cyan-500,.bg-emerald-500) :is(span,i){color:inherit}
 .v4.archive-quiz #startBtn:hover{background:var(--ink);color:var(--on-ink);opacity:.88}
+
+/* Shared typography: Latin sans-serif and Traditional Chinese Heiti.
+   Keep monospaced fonts only for code and instrument readouts. */
+:root{--site-sans:Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;--site-mono:ui-monospace,SFMono-Regular,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}
+html,body,body.v4,body.exp-v4,body.logistic-theme,body.archive-terminal{font-family:var(--site-sans)}
+body :is(h1,h2,h3,h4,h5,h6,button,input,select,textarea,label,summary){font-family:var(--site-sans)!important}
+body :is(.archive-nav,.console-label,.console-kicker,.console-status,.console-nav,.archive-kicker,.site-edition,.experiment-label,.kicker,.plot-label,.caption,.featured-experiment,.recent-experiment,.formula){font-family:var(--site-sans)}
+body :is(code,pre,kbd,samp,output,.console-diagnostics output){font-family:var(--site-mono)}
+body .js-plotly-plot .main-svg text{font-family:var(--site-sans)!important}
