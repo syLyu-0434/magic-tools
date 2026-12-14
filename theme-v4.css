@@ -182,7 +182,7 @@ body.personal-home{background-image:none}
 .v4.personal-home #tool-grid>a>div{display:none}
 .v4.personal-home #tool-grid>a h3{font:650 17px/1.5 var(--site-sans);grid-column:1;grid-row:1;color:var(--ink)}
 .v4.personal-home #tool-grid>a p{grid-column:1;grid-row:2;font-size:13px;line-height:1.7}
-.v4.personal-home #tool-grid>a::after{content:"↗";grid-column:2;grid-row:1/span 2;color:var(--muted);font:16px monospace}
+.v4.personal-home #tool-grid>a::after{content:"";grid-column:2;grid-row:1/span 2;width:7px;height:7px;border-top:1.5px solid var(--muted);border-right:1.5px solid var(--muted);transform:rotate(45deg);justify-self:center;align-self:center}
 .v4.personal-home #tool-grid>a:hover{background:transparent}
 .v4.personal-home #tool-grid>a:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
 .personal-home .featured-experiment{grid-template-columns:minmax(0,1fr) minmax(90px,.58fr);background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:12px;padding:13px 0;margin:0 0 22px}
@@ -240,3 +240,7 @@ body :is(h1,h2,h3,h4,h5,h6,button,input,select,textarea,label,summary){font-fami
 body :is(.archive-nav,.console-label,.console-kicker,.console-status,.console-nav,.archive-kicker,.site-edition,.experiment-label,.kicker,.plot-label,.caption,.featured-experiment,.recent-experiment,.formula){font-family:var(--site-sans)}
 body :is(code,pre,kbd,samp,output,.console-diagnostics output){font-family:var(--site-mono)}
 body .js-plotly-plot .main-svg text{font-family:var(--site-sans)!important}
+
+/* Draw navigation chevrons with borders, not platform emoji glyphs. */
+.v4 .console-arrow{display:block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);justify-self:center;color:var(--muted)}
+.v4 .recent-symbol{display:block;width:10px;height:10px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;justify-self:center}
