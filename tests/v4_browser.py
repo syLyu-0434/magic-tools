@@ -35,6 +35,7 @@ def smoke(page, base, path, size):
     try:
         wait_ready(page, base, path)
         check(page.locator("h1").count() > 0, "missing heading")
+        check("Arial" in page.locator("h1").first.evaluate("el=>getComputedStyle(el).fontFamily"), "shared sans serif heading typography")
         # Reject missing local assets, even when legacy inline styles still render.
         missing = page.evaluate("""async () => {
             const urls = [...document.querySelectorAll('link[rel="stylesheet"][href],script[src]')]
@@ -114,19 +115,27 @@ def logistic_test(page, base):
 def physical_chaos_test(page, base):
     wait_ready(page, base, "sim/logistic-map.html")
     check(page.locator("#pend-reference-count").inner_text() == "241", "Poincare reference available on entry")
+    chart = page.locator("#pend-poincare")
+    check(chart.get_attribute("data-all-points-in-view") == "true", "all initial points within axes")
+    strong_bounds = json.loads(chart.get_attribute("data-bounds"))
     check(page.locator("#pend-samples").inner_text() == "0", "live simulation remains at initial state")
     for _ in range(2):
         check(page.locator("#pend-poincare").evaluate("""el=>{const d=el.getContext('2d').getImageData(0,0,el.width,el.height).data;let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>100&&d[i+2]>d[i]+30&&d[i+2]>d[i+1]+15)n++}return n>20}"""), "Poincare data points actually drawn")
         page.locator('#pend-poincare').screenshot(path=str(OUT / ("poincare-"+str(page.viewport_size["width"])+"-"+page.locator("html").get_attribute("data-theme")+".png")), animations="disabled")
         page.locator("[data-theme-toggle]").click()
     page.locator('[data-pend-drive=".5"]').click()
+    weak_bounds = json.loads(chart.get_attribute("data-bounds"))
+    check(weak_bounds[1]-weak_bounds[0] < strong_bounds[1]-strong_bounds[0], "periodic orbit automatically zooms in")
+    check(chart.get_attribute("data-all-points-in-view") == "true", "all periodic points within axes")
     page.locator("#pend-sample").click()
+    check(chart.get_attribute("data-all-points-in-view") == "true", "all reference and live points within axes")
     check(page.locator("#pend-samples").inner_text() == "81", "stroboscopic sample count")
     check(float(page.locator("#pend-separation").inner_text()) < 1e-7, "weak drive converges")
     page.locator('[data-pend-drive="1.2"]').click()
     page.locator("#pend-sample").click()
     check(float(page.locator("#pend-separation").inner_text()) > .01, "strong drive separates")
     check(page.locator("#pend-poincare").is_visible(), "Poincare plot")
+    check(chart.get_attribute("data-all-points-in-view") == "true", "all chaotic points within axes")
     page.locator("#pend-reset").click()
     check(page.locator("#pend-samples").inner_text() == "0", "physical reset")
     page.locator("#pend-step").click()
