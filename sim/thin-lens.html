@@ -120,7 +120,7 @@ summary{cursor:pointer;color:#a5f3fc}
 "use strict";
 const $=id=>document.getElementById(id);
 const controls={type:$("lensType"),f:$("focal"),d:$("objectDistance"),h:$("objectHeight")};
-const canvas=$("diagram"),ctx=canvas.getContext("2d");
+const canvas=$("diagram"),ctx=magicPlot.context(canvas);
 const reduceMotion=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
 let progress=1,playing=false,frameId=null,startTime=null;
 function solve(doCm,fCm,hCm){
@@ -283,6 +283,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
 window.addEventListener("resize",render);
 if("ResizeObserver" in window)new ResizeObserver(render).observe(canvas);
 render();
+
+window.addEventListener("magic-theme-change",render);
 </script>
 </body>
 </html>
