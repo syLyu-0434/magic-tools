@@ -93,7 +93,7 @@ body.logistic-theme{background:var(--paper);color:var(--ink)}
 body.logistic-theme button{background:var(--surface);color:var(--ink)}
 body.logistic-theme button.primary{background:var(--ink);color:var(--on-ink)}
 body.logistic-theme button:hover{background:var(--subtle)}
-body.logistic-theme canvas{background:#fffdf6}
+body.logistic-theme canvas{background:var(--surface);border-color:var(--line)}
 body.archive-terminal{background:var(--paper);color:var(--ink)}
 body.archive-terminal .sub,body.archive-terminal .muted{color:var(--muted)}
 body.archive-terminal a{color:var(--accent)}
@@ -213,3 +213,12 @@ body.personal-home{background-image:none}
  .personal-home .featured-experiment{grid-template-columns:minmax(0,1fr) minmax(90px,.5fr)}
  .personal-home .archive-log li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px}
 }
+
+/* Theme-aware plotting surfaces. The optical interference image itself retains
+   its physical black-to-light intensity representation. */
+.exp-v4 [data-theme-plot="true"]{background:var(--surface)!important;border-color:var(--line)!important;box-shadow:none}
+[data-theme="light"] .exp-v4 :is(.glass-panel,.panel,.card):has([data-theme-plot="true"]){--ink:#203a31;background:var(--surface);color:var(--ink);border-color:var(--line);color-scheme:light}
+[data-theme="light"] .exp-v4 :is(.glass-panel,.panel,.card):has([data-theme-plot="true"]) :is(h2,h3,p,.legend,.caption,.note,.hint,.text-slate-300,.text-slate-400,.text-white):not(button){color:var(--ink)}
+[data-theme="light"] .exp-v4 :is(.glass-panel,.panel,.card):has([data-theme-plot="true"]) .legend span{color:inherit}
+[data-theme="light"] .exp-v4 .canvas-container:has([data-theme-plot="true"]){background:var(--surface);border-color:var(--line)}
+.logistic-theme .pend-lab canvas{background:var(--surface);border-color:var(--line)}
