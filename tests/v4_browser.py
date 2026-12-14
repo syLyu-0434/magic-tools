@@ -129,7 +129,11 @@ def physical_chaos_test(page, base):
     check(chart.get_attribute("data-all-points-in-view") == "true", "all periodic points within axes")
     page.locator("#pend-sample").click()
     check(chart.get_attribute("data-all-points-in-view") == "true", "all reference and live points within axes")
-    check(page.locator("#pend-samples").inner_text() == "81", "stroboscopic sample count")
+    check(page.locator("#pend-samples").inner_text() == "100", "stroboscopic sample count")
+    check(page.locator("#pend-live-count").inner_text() == "100", "live count legend")
+    for _ in range(2):
+        check(chart.evaluate("""el=>{const d=el.getContext('2d').getImageData(0,0,el.width,el.height).data;let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>100&&d[i]>d[i+1]+40&&d[i]>d[i+2]+40)n++}return n>20}"""), "red live rings visible")
+        page.locator("[data-theme-toggle]").click()
     check(float(page.locator("#pend-separation").inner_text()) < 1e-7, "weak drive converges")
     page.locator('[data-pend-drive="1.2"]').click()
     page.locator("#pend-sample").click()
@@ -140,6 +144,7 @@ def physical_chaos_test(page, base):
     check(page.locator("#pend-samples").inner_text() == "0", "physical reset")
     page.locator("#pend-step").click()
     check(abs(float(page.locator("#pend-time").inner_text()) - 3*3.14159265) < .06, "one drive period")
+    check(page.locator("#pend-live-count").inner_text() == "1", "first period yields visible live sample")
 def quiz_contrast_test(page, base):
     wait_ready(page, base, "teacher-exam.html")
     for _ in range(2):
