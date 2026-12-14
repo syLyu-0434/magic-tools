@@ -181,6 +181,12 @@ def theme_console_test(page, base):
     page.reload(wait_until="domcontentloaded")
     page.locator("#menu-btn").click()
     check(page.locator("#sidebar").get_attribute("aria-hidden") == "false", "console open")
+    check(page.locator('[data-theme-select="light"]').inner_text() == "淺色", "light theme label is text only")
+    check(page.locator('[data-theme-select="dark"]').inner_text() == "深色", "dark theme label is text only")
+    check(page.locator(".console-nav .console-arrow").count() == 6, "six navigation chevrons")
+    check(page.locator(".console-nav .console-arrow").first.evaluate("el=>el.textContent==='' && getComputedStyle(el).borderTopStyle==='solid' && el.getBoundingClientRect().width>0"), "CSS chevron instead of emoji")
+    check(page.locator("[data-theme-toggle]").inner_text() in ("亮色", "暗色"), "theme toggle has no emoji")
+
     page.wait_for_function("document.activeElement === document.getElementById('console-close')", timeout=3000)
     check(page.locator("#main-content").evaluate("el=>el.inert"), "modal background inert")
     page.keyboard.press("Shift+Tab")
