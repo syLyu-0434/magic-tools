@@ -61,7 +61,7 @@ canvas{display:block;width:100%;height:385px;border-radius:12px;border:1px solid
 <script>
 "use strict";
 const $=id=>document.getElementById(id),RAD=Math.PI/180;
-const inputs={n1:$("n1"),n2:$("n2"),angle:$("angle")},canvas=$("scene"),ctx=canvas.getContext("2d");
+const inputs={n1:$("n1"),n2:$("n2"),angle:$("angle")},canvas=$("scene"),ctx=magicPlot.context(canvas);
 let running=false,last=null,phase=0,request=null;
 function snell(n1,n2,deg){
   if(!(n1>0&&n2>0&&deg>=0&&deg<90))throw new RangeError("Invalid refractive index or angle");
@@ -126,6 +126,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
 window.addEventListener("resize",render);
 if("ResizeObserver" in window)new ResizeObserver(render).observe(canvas);
 render();
+
+window.addEventListener("magic-theme-change",render);
 </script>
 </body>
 </html>
