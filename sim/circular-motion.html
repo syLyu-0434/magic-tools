@@ -37,7 +37,7 @@
 <details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>先保持繩子繫住，分別觀察俯視與側視的速度、加速度及實際受力；剪斷繩子後比較軌跡。向心力是徑向合力，不需要另外畫一個力。</p></details><footer>瑜的神祕妙妙工具屋 · 向心力教學演示 · 理想模型</footer>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id), canvas=$('scene'),ctx=magicPlot.context(canvas);
 const state={mode:"horizontal",running:true,cut:false,t:0,theta:.65,free:null,points:[],yaw:-.8,pitch:.93,zoom:1.0,view:'3d',last:0};
 const toggles=['trail','velocity','accel','tension','components','vectorSum','weight','normal','resultant','equations'];
 let scale=1,W=800,H=600;
