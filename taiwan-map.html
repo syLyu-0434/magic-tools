@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>臺灣行政區縣市挑戰 | 瑜的神祕妙妙工具屋</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -245,8 +245,12 @@
             #modal-box { width: 90%; max-width: 320px; border-radius: 1.5rem; }
         }
     </style>
+    <link rel="stylesheet" href="research-v4.css">
+<link rel="stylesheet" href="theme-v4.css">
+<script src="theme-v4.js"></script>
 </head>
-<body class="p-4 md:p-8 h-[100dvh] flex flex-col max-w-7xl mx-auto">
+<body class="v4 archive-room archive-map p-4 md:p-8 h-[100dvh] flex flex-col max-w-7xl mx-auto">
+    <nav class="archive-nav" aria-label="研究室導覽"><strong>瑜的神祕妙妙工具屋</strong><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html" aria-current="page">地圖</a><a href="contact.html">通訊</a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button></nav>
 
     <div class="bg-glow"></div>
 
@@ -258,7 +262,7 @@
             </a>
             <div class="overflow-hidden" id="title-container">
                 <h1 class="text-xl md:text-3xl font-black text-white tracking-tight flex items-center gap-2 whitespace-nowrap" id="game-title">
-                    <span class="text-cyan-400" id="title-icon">📍</span> <span id="title-text">臺灣行政區挑戰</span>
+                    <span class="text-cyan-400" id="title-icon"></span> <span id="title-text">臺灣行政區挑戰</span>
                 </h1>
                 <p class="text-slate-500 font-medium text-xs md:text-base truncate" id="game-desc">尋找被遺忘的縣市全名</p>
             </div>
@@ -293,7 +297,7 @@
                     <button id="retry-btn" class="hidden" onclick="location.reload()">重新載入</button>
                 </div>
             </div>
-            <div id="tooltip">❓</div>
+            <div id="tooltip">？</div>
             
             <!-- 手機版縮放控制 -->
             <div class="zoom-controls">
@@ -615,7 +619,7 @@
         function setNormalModeUI() {
             document.body.classList.remove('hard-mode');
             document.getElementById('title-text').innerText = '臺灣行政區挑戰';
-            document.getElementById('title-icon').innerText = '📍';
+            document.getElementById('title-icon').innerText = '';
             document.getElementById('title-icon').classList.replace('text-red-500', 'text-cyan-400');
             document.getElementById('game-desc').innerText = "在神祕的地圖中，尋找被遺忘的縣市全名";
             document.getElementById('score-board').style.borderColor = "#06b6d4"; 
@@ -686,7 +690,7 @@
                         tooltip.innerText = displayName;
                         tooltip.style.background = isHardMode ? "rgba(220, 38, 38, 0.9)" : "rgba(15, 23, 42, 0.9)";
                     } else {
-                        tooltip.innerText = "❓ 這是哪裡？";
+                        tooltip.innerText = "這是哪裡？";
                         tooltip.style.background = "rgba(15, 23, 42, 0.9)";
                     }
 
@@ -706,7 +710,7 @@
 
                     const uniqueId = getUniqueId(d);
                     if (foundItems.has(uniqueId)) {
-                        showToast("✨ 此區域已被解鎖", isHardMode ? "bg-red-500/20" : "bg-cyan-500/20");
+                        showToast("此區域已被解鎖", isHardMode ? "bg-red-500/20" : "bg-cyan-500/20");
                         return;
                     }
                     openModal(this, d);
@@ -785,7 +789,7 @@
             const hasSuffix = /[縣市鄉鎮區]$/.test(input);
 
             if (!hasSuffix) {
-                showToast("⚠️ 請輸入完整全名 (含縣/市/鄉/鎮/區)", "bg-orange-500");
+                showToast("請輸入完整全名 (含縣/市/鄉/鎮/區)", "bg-orange-500");
                 inputField.classList.add('input-wrong');
                 setTimeout(() => inputField.classList.remove('input-wrong'), 500);
                 return;
@@ -835,11 +839,11 @@
             if (isCorrect) {
                 inputField.classList.add('input-correct');
                 setTimeout(() => {
-                   handleSuccess(selectedData, "found", `✅ 正確！是${correctName}`);
+                   handleSuccess(selectedData, "found", `正確！是${correctName}`);
                 }, 400); 
             } else {
                 inputField.classList.add('input-wrong');
-                showToast("❌ 咒語無效，請檢查名稱", "bg-red-500/80");
+                showToast("咒語無效，請檢查名稱", "bg-red-500/80");
                 setTimeout(() => inputField.classList.remove('input-wrong'), 500);
             }
         }
@@ -855,7 +859,7 @@
                 displayName = county + rawName;
             }
 
-            handleSuccess(selectedData, "revealed", `💡 答案是：${displayName}`);
+            handleSuccess(selectedData, "revealed", `答案是：${displayName}`);
         }
 
         function handleSuccess(d, cls, msg) {
@@ -872,7 +876,7 @@
             
             if (unlockedCount >= totalItems) {
                 if (isHardMode) {
-                    showToast("🏆 傳說誕生！全臺 368 鄉鎮制霸！", "bg-yellow-500");
+                    showToast("傳說誕生！全臺 368 鄉鎮制霸！", "bg-yellow-500");
                 } else {
                     // 普通模式完成：顯示恭喜視窗
                     showVictoryModal();

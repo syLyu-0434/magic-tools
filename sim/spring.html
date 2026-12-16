@@ -112,8 +112,11 @@
         }
 
     </style>
+<link rel="stylesheet" href="experiment-v4.css">
+<link rel="stylesheet" href="../theme-v4.css">
+<script src="../theme-v4.js"></script>
 </head>
-<body class="p-4 md:p-8 min-h-screen flex flex-col items-center">
+<body class="p-4 md:p-8 min-h-screen flex flex-col items-center exp-v4 exp-mechanics">
 
     <div class="bg-glow"></div>
 
@@ -122,11 +125,11 @@
         <a href="../lab.html" class="nav-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white flex items-center gap-2 group">
             <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
             <span>返回實驗室</span>
-        </a>
+        </a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button>
         <div class="text-right">
-            <h1 class="text-2xl font-black text-pink-400 tracking-tight flex items-center gap-2 justify-end">
+            <span class="experiment-label">EXP 05 · PHYSICS · MODE: OSCILLATION</span><h1 class="text-2xl font-black text-pink-400 tracking-tight flex items-center gap-2 justify-end">
                 <i class="fa-solid fa-arrow-down-up"></i> 彈簧阻尼振盪
-            </h1>
+            </h1><p class="experiment-question">阻尼如何改變振幅、週期與機械能？</p>
             <p class="text-xs text-slate-500 font-mono tracking-widest">DAMPED HARMONIC OSCILLATOR</p>
         </div>
     </nav>
@@ -234,11 +237,12 @@
             </div>
         </div>
     </main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>固定質量與彈簧常數後改變阻尼，觀察位移歷程及能量變化。比較欠阻尼、臨界阻尼與過阻尼的差異。</p></details>
 
     <script>
         // DOM
         const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
+        const ctx = magicPlot.context(canvas);
         
         // 物理狀態
         let params = { m: 1, k: 25, b: 0.5, x0: 0.5, v0: 0 };
@@ -464,11 +468,11 @@
         };
 
         function initPlots() {
-            Plotly.newPlot('plot-xt', [{
+            magicPlot.newPlot('plot-xt', [{
                 x: [], y: [], type: 'scatter', mode: 'lines', line: { color: '#f472b6', width: 2 }
             }], { ...commonLayout, title: '位置-時間圖 (x-t)', xaxis: { title: 't (s)' }, yaxis: { title: 'x (m)' } }, plotConfig);
 
-            Plotly.newPlot('plot-phase', [
+            magicPlot.newPlot('plot-phase', [
                 {
                     x: [], y: [], type: 'scatter', mode: 'lines', 
                     line: { color: '#60a5fa', width: 2 },
@@ -530,6 +534,8 @@
         updatePlayButton();
         requestAnimationFrame(loop);
 
-    </script>
+    
+window.addEventListener("magic-theme-change",render);
+</script>
 </body>
 </html>

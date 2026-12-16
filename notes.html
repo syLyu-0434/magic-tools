@@ -152,13 +152,17 @@
         ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #6d28d9; }
     </style>
+    <link rel="stylesheet" href="research-v4.css">
+<link rel="stylesheet" href="theme-v4.css">
+<script src="theme-v4.js"></script>
 </head>
-<body class="min-h-screen flex flex-col items-center">
+<body class="v4 archive-room archive-notes min-h-screen flex flex-col items-center">
+    <nav class="archive-nav" aria-label="研究室導覽"><strong>瑜的神祕妙妙工具屋</strong><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html" aria-current="page">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html">地圖</a><a href="contact.html">通訊</a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button></nav>
 
     <div id="canvas-bg"></div>
 
     <!-- 頂部導航 -->
-    <nav class="w-full max-w-6xl px-6 py-8 flex justify-between items-center z-10">
+    <nav class="room-heading w-full max-w-6xl px-6 py-8 flex justify-between items-center z-10">
         <a href="index.html" class="nav-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white flex items-center gap-2 group">
             <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
             <span>返回大廳</span>
@@ -217,11 +221,11 @@
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">分類</label>
                             <select id="edit-category" class="editor-input">
-                                <option value="dev">🛠️ 鍛造日誌</option>
-                                <option value="snippet">⚡ 靈光一閃</option>
-                                <option value="edu">🍎 物人子弟</option>
-                                <option value="music">🎵 動態頻率</option>
-                                <option value="random">🌌 虛空雜談</option>
+                                <option value="dev">鍛造日誌</option>
+                                <option value="snippet">靈光一閃</option>
+                                <option value="edu">物人子弟</option>
+                                <option value="music">動態頻率</option>
+                                <option value="random">虛空雜談</option>
                             </select>
                         </div>
                     </div>
@@ -435,11 +439,11 @@
 
         // 標籤設定 (對應新分類)
         const tagStyles = {
-            'dev': { class: 'tag-dev', text: '🛠️ 鍛造日誌' },
-            'snippet': { class: 'tag-snippet', text: '⚡ 靈光一閃' },
-            'edu': { class: 'tag-edu', text: '🍎 物人子弟' },
-            'music': { class: 'tag-music', text: '🎵 動態頻率' },
-            'random': { class: 'tag-random', text: '🌌 虛空雜談' }
+            'dev': { class: 'tag-dev', text: '鍛造日誌' },
+            'snippet': { class: 'tag-snippet', text: '靈光一閃' },
+            'edu': { class: 'tag-edu', text: '物人子弟' },
+            'music': { class: 'tag-music', text: '動態頻率' },
+            'random': { class: 'tag-random', text: '虛空雜談' }
         };
 
         // 初始化列表
@@ -610,7 +614,7 @@ ${safeContent}
             particles.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(animate);
         }
-        animate();
+        if (!document.body.classList.contains("v4")) animate();
 
         // 啟動
         initList();

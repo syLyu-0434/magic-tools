@@ -163,8 +163,11 @@
             border: 1px solid #333;
         }
     </style>
+<link rel="stylesheet" href="experiment-v4.css">
+<link rel="stylesheet" href="../theme-v4.css">
+<script src="../theme-v4.js"></script>
 </head>
-<body class="p-4 md:p-8 min-h-screen flex flex-col items-center">
+<body class="p-4 md:p-8 min-h-screen flex flex-col items-center exp-v4 exp-audio">
 
     <div class="bg-glow"></div>
 
@@ -173,11 +176,11 @@
         <a href="../lab.html" class="nav-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white flex items-center gap-2 group">
             <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
             <span>返回實驗室</span>
-        </a>
+        </a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button>
         <div class="text-right">
-            <h1 class="text-2xl font-black text-yellow-400 tracking-tight flex items-center gap-2 justify-end">
+            <span class="experiment-label">EXP 06 · PHYSICS · MODE: SYNTHESIS</span><h1 class="text-2xl font-black text-yellow-400 tracking-tight flex items-center gap-2 justify-end">
                 <i class="fa-solid fa-music"></i> 泛音合成器
-            </h1>
+            </h1><p class="experiment-question">基頻相同的聲音，為何仍能有不同音色？</p>
             <p class="text-xs text-slate-500 font-mono tracking-widest">HARMONIC SYNTHESIZER</p>
         </div>
     </nav>
@@ -269,6 +272,7 @@
             </div>
         </div>
     </main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>先以較低音量播放單一基頻，再逐一調整泛音振幅，對照頻譜及波形。操作前留意音量，不需要使用耳機。</p></details>
 
     <script>
         // --- 設定 ---
@@ -286,7 +290,7 @@
         // --- DOM ---
         const container = document.getElementById('harmonics-container');
         const canvas = document.getElementById('oscilloscope');
-        const ctx = canvas.getContext('2d');
+        const ctx = magicPlot.context(canvas);
         const btnToggle = document.getElementById('toggleBtn');
         const btnText = document.getElementById('btnText');
         const statusInd = document.getElementById('status-indicator');

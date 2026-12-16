@@ -22,11 +22,14 @@ canvas{display:block;width:100%;height:385px;border-radius:12px;border:1px solid
 @media(max-width:760px){.grid{grid-template-columns:1fr}.card{padding:15px}}
 @media(max-width:480px){canvas{height:315px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:12px 12px 40px}}
 </style>
+<link rel="stylesheet" href="experiment-v4.css">
+<link rel="stylesheet" href="../theme-v4.css">
+<script src="../theme-v4.js"></script>
 </head>
-<body>
+<body class="exp-v4 exp-optics">
 <main>
-<header><a href="../lab.html">← 返回實驗室</a><span class="pill">PHYSICS LAB</span></header>
-<h1>光線轉個彎：折射與全反射</h1>
+<header><a href="../lab.html">← 返回實驗室</a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button><span class="experiment-label">EXP 11 · PHYSICS · MODE: OPTICS</span></header>
+<h1>光線轉個彎：折射與全反射</h1><p class="experiment-question">什麼情況下折射光會消失？</p>
 <p class="lead">控制光線入射角與兩側介質折射率，觀察折射角如何改變。當光從高折射率介質射向低折射率介質時，會在什麼角度發生全反射？</p>
 <div class="grid">
 <section class="card">
@@ -54,11 +57,11 @@ canvas{display:block;width:100%;height:385px;border-radius:12px;border:1px solid
 <p class="hint">參考：<a href="https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection" target="_blank" rel="noopener noreferrer">OpenStax University Physics 3，第 1.4 節</a>。</p>
 </section>
 </div>
-</main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>固定兩種介質，逐漸增加入射角，再交換介質。只有從較高折射率射向較低折射率時，才可能在超過臨界角後發生全反射。</p></details></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),RAD=Math.PI/180;
-const inputs={n1:$("n1"),n2:$("n2"),angle:$("angle")},canvas=$("scene"),ctx=canvas.getContext("2d");
+const inputs={n1:$("n1"),n2:$("n2"),angle:$("angle")},canvas=$("scene"),ctx=magicPlot.context(canvas);
 let running=false,last=null,phase=0,request=null;
 function snell(n1,n2,deg){
   if(!(n1>0&&n2>0&&deg>=0&&deg<90))throw new RangeError("Invalid refractive index or angle");
@@ -123,6 +126,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
 window.addEventListener("resize",render);
 if("ResizeObserver" in window)new ResizeObserver(render).observe(canvas);
 render();
+
+window.addEventListener("magic-theme-change",render);
 </script>
 </body>
 </html>

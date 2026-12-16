@@ -1,0 +1,55 @@
+name: V4 preview browser verification
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: v4-preview-verification
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.ref_name == 'redesign-v4' || github.head_ref == 'redesign-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Build and extract exact preview package
+        run: |
+          git archive --format=zip --output=magic-tools-v4-preview.zip HEAD
+          mkdir -p /tmp/v4-preview
+          unzip -q magic-tools-v4-preview.zip -d /tmp/v4-preview
+          test -s /tmp/v4-preview/research-v4.css
+          test -s /tmp/v4-preview/theme-v4.css
+          test -s /tmp/v4-preview/theme-v4.js
+          test -s /tmp/v4-preview/preview.py
+          test -s /tmp/v4-preview/OPEN-PREVIEW.cmd
+      - name: Browser regression checks on extracted preview
+        env:
+          V4_TEST_RESULTS: /tmp/v4-browser-results
+        run: |
+          cd /tmp/v4-preview
+          python tests/v4_browser.py
+      - name: Upload verified preview
+        uses: actions/upload-artifact@v5
+        with:
+          name: magic-tools-v4-preview
+          path: /tmp/v4-preview/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: v4-browser-results
+          path: /tmp/v4-browser-results/
+          if-no-files-found: warn
+          retention-days: 14

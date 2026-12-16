@@ -42,11 +42,14 @@ canvas{display:block;width:100%;background:#020617;border:1px solid #334155;bord
 @media(max-width:760px){.grid{grid-template-columns:1fr}.panel{padding:14px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}#scene{height:260px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="experiment-v4.css">
+<link rel="stylesheet" href="../theme-v4.css">
+<script src="../theme-v4.js"></script>
 </head>
-<body>
+<body class="exp-v4 exp-mechanics">
 <main>
-<header><a href="../lab.html" aria-label="返回實驗室">← 返回實驗室</a><span class="badge">PHYSICS LAB</span></header>
-<h1>牛頓第二定律：推得動嗎？</h1>
+<header><a href="../lab.html" aria-label="返回實驗室">← 返回實驗室</a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button><span class="experiment-label">EXP 09 · PHYSICS · MODE: FRICTION</span></header>
+<h1>牛頓第二定律：推得動嗎？</h1><p class="experiment-question">拉力逐漸增加時，滑車何時開始運動？</p>
 <p>調整水平拉力、質量與摩擦係數，觀察靜摩擦如何阻止啟動，以及開始滑動後加速度的變化。</p>
 <div class="grid">
 <section class="panel" aria-label="實驗參數">
@@ -82,13 +85,13 @@ canvas{display:block;width:100%;background:#020617;border:1px solid #334155;bord
 </div>
 </div>
 <p class="note">模型假設：水平地面、拉力保持水平且恆定、滑車從靜止出發、忽略空氣阻力，且 0 ≤ μk ≤ μs。啟動後以恆定加速度運動，位置由解析式 x = ½at² 計算。此模擬不包含滑車到達軌道端點的碰撞。</p>
-</main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>固定質量，逐步增加拉力，觀察靜摩擦、最大靜摩擦力與動摩擦力。比較啟動前後的 F 與 a 圖，留意靜摩擦力並非始終等於最大值。</p></details></main>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 const ids = ["mass","force","muS","muK"];
 const scene = $("scene"), graph = $("graph");
-const ctx = scene.getContext("2d"), gc = graph.getContext("2d");
+const ctx = magicPlot.context(scene), gc = magicPlot.context(graph);
 let time = 0, running = false, previousFrame = null;
 function dynamics(m,F,muS,muK,g){
   const N = m*g, threshold = muS*N;
@@ -215,6 +218,8 @@ function frame(stamp){
   previousFrame=stamp;requestAnimationFrame(frame);
 }
 draw();requestAnimationFrame(frame);
+
+window.addEventListener("magic-theme-change",draw);
 </script>
 </body>
 </html>

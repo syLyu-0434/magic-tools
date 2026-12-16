@@ -51,11 +51,14 @@ summary{cursor:pointer;color:#a5f3fc}
 @media(max-width:490px){main{padding:12px 12px 42px}canvas{height:305px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="experiment-v4.css">
+<link rel="stylesheet" href="../theme-v4.css">
+<script src="../theme-v4.js"></script>
 </head>
-<body>
+<body class="exp-v4 exp-optics">
 <main>
-<header><a href="../lab.html">← 返回實驗室</a><span class="pill">OPTICS LAB</span></header>
-<h1>薄透鏡成像：鬼影到底在哪裡？</h1>
+<header><a href="../lab.html">← 返回實驗室</a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button><span class="experiment-label">EXP 12 · PHYSICS · MODE: RAY TRACING</span></header>
+<h1>薄透鏡成像：鬼影到底在哪裡？</h1><p class="experiment-question">當物體穿越焦點時，像的位置與性質有何變化？</p>
 <p class="lead">用兩條主光線找出像的位置。切換凸透鏡與凹透鏡，拖曳物距與焦距，觀察實像、虛像、正立、倒立及焦點上的特殊情況。鬼影只是萬聖節的標題，光學計算是認真的。</p>
 <div class="layout">
 <section class="panel" aria-labelledby="controlTitle">
@@ -112,12 +115,12 @@ summary{cursor:pointer;color:#a5f3fc}
 </details>
 </section>
 </div>
-</main>
+<details class="exp-guide"><summary>研究札記 / 實驗建議</summary><p>固定焦距，從遠處逐步縮短物距。對照主光線及成像讀數；在物體位於凸透鏡焦點時，出射光平行，沒有有限位置的像。</p></details></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const controls={type:$("lensType"),f:$("focal"),d:$("objectDistance"),h:$("objectHeight")};
-const canvas=$("diagram"),ctx=canvas.getContext("2d");
+const canvas=$("diagram"),ctx=magicPlot.context(canvas);
 const reduceMotion=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
 let progress=1,playing=false,frameId=null,startTime=null;
 function solve(doCm,fCm,hCm){
@@ -280,6 +283,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
 window.addEventListener("resize",render);
 if("ResizeObserver" in window)new ResizeObserver(render).observe(canvas);
 render();
+
+window.addEventListener("magic-theme-change",render);
 </script>
 </body>
 </html>

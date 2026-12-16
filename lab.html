@@ -114,23 +114,17 @@
         ::-webkit-scrollbar-track { background: #020617; }
         ::-webkit-scrollbar-thumb { background: #059669; border-radius: 10px; }
     </style>
+<link rel="stylesheet" href="research-v4.css">
+<link rel="stylesheet" href="theme-v4.css">
+<script src="theme-v4.js"></script>
 </head>
-<body class="min-h-screen selection:bg-emerald-500 selection:text-white flex flex-col items-center">
+<body class="v4 min-h-screen selection:bg-emerald-500 selection:text-white flex flex-col items-center">
 
     <!-- 背景 Canvas -->
     <canvas id="canvas-bg"></canvas>
 
     <!-- 頂部導航 -->
-    <nav class="w-full max-w-7xl px-6 py-8 flex justify-between items-center z-10">
-        <a href="index.html" class="nav-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white flex items-center gap-2 group">
-            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
-            <span>返回大廳</span>
-        </a>
-        <div class="text-right">
-            <h2 class="text-xl font-bold text-emerald-400">PHYSICS LAB</h2>
-            <p class="text-[10px] text-slate-500 font-mono tracking-widest">REALITY DISTORTION: READY</p>
-        </div>
-    </nav>
+    <header class="archive-nav"><strong>瑜的神祕妙妙工具屋</strong><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html">地圖</a><a href="contact.html">通訊</a><button type="button" data-theme-toggle aria-pressed="false">☾ 暗色</button></header>
 
     <!-- 主要內容 -->
     <main class="container mx-auto px-4 py-8 flex flex-col items-center z-10 w-full max-w-6xl">
@@ -142,12 +136,13 @@
                 <i class="fa-solid fa-atom text-4xl text-emerald-400 animate-spin-slow" style="animation-duration: 10s;"></i>
             </div>
             <h1 class="text-3xl md:text-5xl font-black mb-4 text-white relative">
-                實驗室數據庫
+                實驗器材室
             </h1>
             <p class="text-slate-400 text-sm tracking-wider">在這裡，牛頓的棺材板由你來按住。</p>
         </div>
 
-        <!-- 篩選控制器 (簡化版) -->
+        <label for="archive-search">搜尋實驗</label><br><input id="archive-search" class="archive-search" type="search" placeholder="名稱、分類或 MODE">
+<!-- 篩選控制器 (簡化版) -->
         <div class="flex flex-wrap justify-center gap-2 mb-10 w-full max-w-4xl" id="filters">
             <button class="filter-btn active" data-filter="all">全部 (All)</button>
             <button class="filter-btn" data-filter="physics">物理</button>
@@ -155,9 +150,10 @@
             <button class="filter-btn" data-filter="others">其他</button>
         </div>
 
+        <p id="archive-results" role="status" aria-live="polite"></p>
         <!-- 實驗項目列表 (Grid) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pb-20" id="experiment-grid">
-            <a href="sim/circular-motion.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/circular-motion.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="01">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-cyan-900/50 flex items-center justify-center text-cyan-300 text-2xl"><i class="fa-solid fa-arrows-spin"></i></div>
                     <span class="tag tag-physics">物理</span>
@@ -169,7 +165,7 @@
 
             
             <!-- 1. 斜向拋射參數模擬 -->
-            <a href="sim/projectile-fit.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/projectile-fit.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="02">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-indigo-900/50 flex items-center justify-center text-indigo-400 text-2xl group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-chart-line"></i>
@@ -187,7 +183,7 @@
             </a>
 
             <!-- 2. 多拋體模擬 -->
-            <a href="sim/multi-projectile.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/multi-projectile.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="03">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-red-900/50 flex items-center justify-center text-red-400 text-2xl group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-meteor"></i>
@@ -205,7 +201,7 @@
             </a>
 
             <!-- 3. 雙狹縫模擬 -->
-            <a href="sim/double-slit.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/double-slit.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="04">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-blue-900/50 flex items-center justify-center text-blue-400 text-2xl group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-water"></i>
@@ -223,7 +219,7 @@
             </a>
 
             <!-- 4. 彈簧簡諧模擬 -->
-            <a href="sim/spring.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/spring.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="05">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-pink-900/50 flex items-center justify-center text-pink-400 text-2xl group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-wave-square"></i>
@@ -241,7 +237,7 @@
             </a>
 
             <!-- 5. 泛音合成器 -->
-            <a href="sim/overtone.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/overtone.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="06">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-yellow-900/50 flex items-center justify-center text-yellow-400 text-2xl group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-music"></i>
@@ -259,7 +255,7 @@
             </a>
 
             <!-- 6. 五連塊問題 (數學) -->
-            <a href="sim/pentomino.html" class="glass-card p-6 rounded-2xl group" style="border-color: rgba(168, 85, 247, 0.3);" data-tags="math">
+            <a href="sim/pentomino.html" class="glass-card p-6 rounded-2xl group" style="border-color: rgba(168, 85, 247, 0.3);" data-tags="math" data-experiment="07">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-purple-900/50 flex items-center justify-center text-purple-400 text-2xl group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-puzzle-piece"></i>
@@ -276,8 +272,8 @@
                 </div>
             </a>
 
-<a href="sim/elevator.html" class="glass-card p-6 rounded-2xl group" data-tags="physics"><div class="flex justify-between items-start mb-4"><div class="w-12 h-12 rounded-lg bg-emerald-900/50 flex items-center justify-center text-emerald-400 text-2xl"><i class="fa-solid fa-elevator"></i></div><span class="tag tag-physics">物理</span></div><h3 class="text-xl font-bold text-white mb-2">電梯裡的磅秤</h3><p class="text-slate-400 text-sm flex-grow">調整電梯加速度、速度與質量，觀察磅秤讀數、受力圖和運動。</p><div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-emerald-400 flex justify-between"><span>MODE: DYNAMICS</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
-            <a href="sim/newton-second-law.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+<a href="sim/elevator.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="08"><div class="flex justify-between items-start mb-4"><div class="w-12 h-12 rounded-lg bg-emerald-900/50 flex items-center justify-center text-emerald-400 text-2xl"><i class="fa-solid fa-elevator"></i></div><span class="tag tag-physics">物理</span></div><h3 class="text-xl font-bold text-white mb-2">電梯裡的磅秤</h3><p class="text-slate-400 text-sm flex-grow">調整電梯加速度、速度與質量，觀察磅秤讀數、受力圖和運動。</p><div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-emerald-400 flex justify-between"><span>MODE: DYNAMICS</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
+            <a href="sim/newton-second-law.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="09">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-emerald-900/50 flex items-center justify-center text-emerald-400 text-2xl"><i class="fa-solid fa-cart-flatbed"></i></div>
                     <span class="tag tag-physics">物理</span>
@@ -285,7 +281,7 @@
                 <h3 class="text-xl font-bold text-white mb-2">牛頓第二定律與摩擦力</h3>
                 <p class="text-slate-400 text-sm flex-grow">拉動滑車，觀察最大靜摩擦力、動摩擦力與 F 和 a 的關係。</p>
             <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-emerald-400 flex justify-between"><span>MODE: FRICTION</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
-            <a href="sim/pendulum.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/pendulum.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="10">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-teal-900/50 flex items-center justify-center text-teal-300 text-2xl"><i class="fa-solid fa-clock"></i></div>
                     <span class="tag tag-physics">物理</span>
@@ -293,7 +289,7 @@
                 <h3 class="text-xl font-bold text-white mb-2">單擺與小角度近似</h3>
                 <p class="text-slate-400 text-sm flex-grow">雙擺同步動畫、角度曲線和精確週期，親眼看看大角度下的差異。</p>
             <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-teal-400 flex justify-between"><span>MODE: PENDULUM</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
-            <a href="sim/refraction.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/refraction.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="11">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-cyan-900/50 flex items-center justify-center text-cyan-300 text-2xl"><i class="fa-solid fa-lightbulb"></i></div>
                     <span class="tag tag-physics">物理</span>
@@ -301,7 +297,7 @@
                 <h3 class="text-xl font-bold text-white mb-2">折射與全反射</h3>
                 <p class="text-slate-400 text-sm flex-grow">調整介質折射率與入射角，觀察光路、斯涅耳定律與全反射臨界角。</p>
             <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-cyan-400 flex justify-between"><span>MODE: OPTICS</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
-            <a href="sim/thin-lens.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+            <a href="sim/thin-lens.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="12">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-cyan-900/50 flex items-center justify-center text-cyan-300 text-2xl"><i class="fa-solid fa-eye"></i></div>
                     <span class="tag tag-physics">物理</span>
@@ -309,7 +305,7 @@
                 <h3 class="text-xl font-bold text-white mb-2">薄透鏡成像與光路追跡</h3>
                 <p class="text-slate-400 text-sm flex-grow">切換凸透鏡與凹透鏡，調整焦距與物距，找出實像、虛像和放大率。萬聖節的鬼影也得遵守光學。</p>
             <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-cyan-400 flex justify-between"><span>MODE: RAY TRACING</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
-             <a href="sim/atwood.html" class="glass-card p-6 rounded-2xl group" data-tags="physics">
+             <a href="sim/atwood.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="13">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-emerald-900/50 flex items-center justify-center text-emerald-300 text-2xl"><i class="fa-solid fa-weight-hanging"></i></div>
                     <span class="tag tag-physics">物理</span>
@@ -317,8 +313,8 @@
                 <h3 class="text-xl font-bold text-white mb-2">阿特伍德機與受力圖</h3>
                 <p class="text-slate-400 text-sm flex-grow">調整兩端質量，觀察繩張力、加速度、受力圖與運動曲線，驗證牛頓第二定律。</p>
             <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-emerald-400 flex justify-between"><span>MODE: ATWOOD</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
-            <a href="sim/taylor-series.html" class="glass-card p-6 rounded-2xl group" data-tags="math"><div class="flex justify-between items-start mb-4"><div class="w-12 h-12 rounded-lg bg-purple-900/50 flex items-center justify-center text-purple-300 text-2xl"><i class="fa-solid fa-chart-line"></i></div><span class="tag tag-math">數學</span></div><h3 class="text-xl font-bold text-white mb-2">泰勒多項式近似</h3><p class="text-slate-400 text-sm flex-grow">調整函數、展開中心與階數，比較多項式近似、誤差曲線與泰勒定理上界。</p><div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-purple-400 flex justify-between"><span>MODE: TAYLOR SERIES</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
-            <a href="sim/game-of-life.html" class="glass-card p-6 rounded-2xl group" data-tags="math">
+            <a href="sim/taylor-series.html" class="glass-card p-6 rounded-2xl group" data-tags="math" data-experiment="14"><div class="flex justify-between items-start mb-4"><div class="w-12 h-12 rounded-lg bg-purple-900/50 flex items-center justify-center text-purple-300 text-2xl"><i class="fa-solid fa-chart-line"></i></div><span class="tag tag-math">數學</span></div><h3 class="text-xl font-bold text-white mb-2">泰勒多項式近似</h3><p class="text-slate-400 text-sm flex-grow">調整函數、展開中心與階數，比較多項式近似、誤差曲線與泰勒定理上界。</p><div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-purple-400 flex justify-between"><span>MODE: TAYLOR SERIES</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div></a>
+            <a href="sim/game-of-life.html" class="glass-card p-6 rounded-2xl group" data-tags="math" data-experiment="15">
                 <div class="flex justify-between items-start mb-4">
                     <div class="w-12 h-12 rounded-lg bg-purple-900/50 flex items-center justify-center text-purple-300 text-2xl"><i class="fa-solid fa-border-all"></i></div>
                     <span class="tag tag-math">數學</span>
@@ -326,6 +322,11 @@
                 <h3 class="text-xl font-bold text-white mb-2">康威生命遊戲</h3>
                 <p class="text-slate-400 text-sm flex-grow">繪製初始細胞，調整邊界與演化速度，探索靜止圖樣、振盪子、滑翔機和湧現現象。</p>
                 <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-purple-400 flex justify-between"><span>MODE: CELLULAR AUTOMATON</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div>
+            </a>
+            <a href="sim/logistic-map.html" class="glass-card p-6 rounded-2xl group" data-tags="math" data-experiment="16">
+                <div class="flex justify-between items-start mb-4"><div class="w-12 h-12 rounded-lg bg-purple-900/50 flex items-center justify-center text-purple-300 text-2xl"><i class="fa-solid fa-chart-line"></i></div><span class="tag tag-math">數學</span></div>
+                <h3 class="text-xl font-bold text-white mb-2">分岔與混沌：受迫單擺與 Logistic map</h3><p class="text-slate-400 text-sm flex-grow">比較兩個受迫阻尼單擺的運動與 Poincaré 截面，再用 Logistic map 觀察週期倍增及分岔。</p>
+                <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-purple-400 flex justify-between"><span>MODE: NONLINEAR DYNAMICS</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div>
             </a>
             <!-- 預留位置 -->
              <div class="glass-card p-6 rounded-2xl border-dashed border-slate-700 bg-transparent flex flex-col items-center justify-center text-center h-full min-h-[200px] opacity-60 hover:opacity-100 hover:border-emerald-500/50 cursor-pointer transition-all">
@@ -340,7 +341,7 @@
     </main>
 
     <footer class="mt-auto py-8 text-slate-600 text-xs text-center font-mono">
-        SYSTEM_ID: LAB_v3.1 | 瑜的神祕妙妙工具屋
+        SYSTEM_ID: LAB_v4.0 | 瑜的神祕妙妙工具屋
     </footer>
 
     <script>
@@ -397,39 +398,27 @@
             }
             requestAnimationFrame(animate);
         }
-        animate();
+        if (!document.body.classList.contains("v4")) animate();
 
-        // --- 標籤篩選邏輯 ---
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const cards = document.querySelectorAll('.glass-card[data-tags]');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // 1. 更新按鈕狀態
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                // 2. 篩選卡片
-                const filter = btn.dataset.filter;
-                
-                cards.forEach(card => {
-                    if (filter === 'all') {
-                        card.classList.remove('hidden-card');
-                        card.style.animation = 'none';
-                        card.offsetHeight; 
-                        card.style.animation = 'fadeIn 0.5s ease forwards';
-                    } else {
-                        const tags = card.dataset.tags.split(' ');
-                        if (tags.includes(filter)) {
-                            card.classList.remove('hidden-card');
-                        } else {
-                            card.classList.add('hidden-card');
-                        }
-                    }
-                });
+        const cards = document.querySelectorAll('#experiment-grid>a[data-tags]');
+        const input = document.getElementById('archive-search');
+        const status = document.getElementById('archive-results');
+        let filter = 'all';
+        function update(){
+            const q=input.value.trim().toLowerCase();
+            let count=0;
+            cards.forEach(card=>{
+                const match=(filter==='all'||card.dataset.tags.split(' ').includes(filter))&&(!q||(card.textContent+' '+card.dataset.experiment).toLowerCase().includes(q));
+                card.hidden=!match;
+                if(match)count++;
             });
-        });
-
+            filterBtns.forEach(btn=>{const active=btn.dataset.filter===filter;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
+            status.textContent='顯示 '+count+' / '+cards.length+' 項實驗';
+        }
+        filterBtns.forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;update();}));
+        input.addEventListener('input',update);
+        update();
     </script>
 </body>
 </html>
