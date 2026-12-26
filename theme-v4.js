@@ -25,3 +25,16 @@ function layout(){const p=tokens();return {paper_bgcolor:p.surface,plot_bgcolor:
 function newPlot(id,traces,base,config){const p=tokens(),el=typeof id==="string"?document.getElementById(id):id;el.dataset.themePlot="true";const convert=o=>{if(!o||typeof o!=="object")return o;const c={...o};if(typeof c.color==="string")c.color=color(c.color);if(c.line)c.line=convert(c.line);return c};const data=traces.map(t=>({...t,...(t.line?{line:convert(t.line)}:{}),...(t.marker?{marker:convert(t.marker)}:{})}));const opts={...base,paper_bgcolor:p.surface,plot_bgcolor:p.surface,font:{...base.font,color:p.ink},xaxis:{...base.xaxis,gridcolor:p.line,zerolinecolor:p.muted,tickfont:{...base.xaxis?.tickfont,color:p.muted}},yaxis:{...base.yaxis,gridcolor:p.line,zerolinecolor:p.muted,tickfont:{...base.yaxis?.tickfont,color:p.muted}}};const result=Plotly.newPlot(el,data,opts,config);if(!el._magicThemeBound){el._magicThemeBound=true;window.addEventListener("magic-theme-change",()=>{if(!el.data)return;Plotly.relayout(el,layout());(el._magicOriginalTraces||[]).forEach((t,i)=>{const updates={};if(typeof t.line?.color==="string")updates["line.color"]=color(t.line.color);if(typeof t.marker?.color==="string")updates["marker.color"]=color(t.marker.color);if(typeof t.marker?.line?.color==="string")updates["marker.line.color"]=color(t.marker.line.color);if(Object.keys(updates).length)Plotly.restyle(el,updates,[i])})})}el._magicOriginalTraces=traces;return result}
 window.magicPlot={color,context,newPlot,tokens};
 })();
+
+// Resolve the shared desktop shell relative to this script on Pages and local previews.
+;(()=>{
+ const link=document.createElement('link')
+ link.rel='stylesheet'
+ link.href=new URL('research-os.css',document.currentScript.src).href
+ document.head.append(link)
+ document.addEventListener('DOMContentLoaded',()=>{
+  for(const a of document.querySelectorAll('header.archive-nav a')){
+   if(a.pathname===location.pathname.replace(/\/$/,'/index.html'))a.setAttribute('aria-current','page')
+  }
+ })
+})()

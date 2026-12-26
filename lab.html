@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>實驗室大廳 | 瑜的神祕妙妙工具屋</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -129,18 +129,8 @@
     <!-- 主要內容 -->
     <main class="container mx-auto px-4 py-8 flex flex-col items-center z-10 w-full max-w-6xl">
         
-        <!-- 標題區 -->
-        <div class="text-center mb-8 relative">
-            <div class="absolute -inset-10 bg-emerald-500/10 blur-3xl rounded-full"></div>
-            <div class="w-20 h-20 bg-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 ring-1 ring-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
-                <i class="fa-solid fa-atom text-4xl text-emerald-400 animate-spin-slow" style="animation-duration: 10s;"></i>
-            </div>
-            <h1 class="text-3xl md:text-5xl font-black mb-4 text-white relative">
-                實驗器材室
-            </h1>
-            <p class="text-slate-400 text-sm tracking-wider">在這裡，牛頓的棺材板由你來按住。</p>
-        </div>
-
+        <div class="filebar"><h1>實驗器材室</h1><a href="index.html">回到桌面</a></div>
+        <div class="filetools">
         <label for="archive-search">搜尋實驗</label><br><input id="archive-search" class="archive-search" type="search" placeholder="名稱、分類或 MODE">
 <!-- 篩選控制器 (簡化版) -->
         <div class="flex flex-wrap justify-center gap-2 mb-10 w-full max-w-4xl" id="filters">
@@ -150,7 +140,7 @@
             <button class="filter-btn" data-filter="others">其他</button>
         </div>
 
-        <p id="archive-results" role="status" aria-live="polite"></p>
+        <div class="results"><p id="archive-results" role="status" aria-live="polite"></p><button id="clear-query" hidden>清除搜尋與篩選</button></div></div>
         <!-- 實驗項目列表 (Grid) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pb-20" id="experiment-grid">
             <a href="sim/circular-motion.html" class="glass-card p-6 rounded-2xl group" data-tags="physics" data-experiment="01">
@@ -337,6 +327,10 @@
                 <p class="text-slate-400 text-sm flex-grow">比較彈性碰撞、完全非彈性碰撞與追撞，檢驗動量守恆、動能變化與恢復係數。</p>
                 <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-cyan-400 flex justify-between"><span>MODE: COLLISION</span><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></div>
             </a>
+            <a href="sim/lissajous.html" class="glass-card" data-tags="physics math" data-experiment="18">
+<div><span class="tag tag-math">物理・數學</span></div>
+<h3>李沙育圖形</h3><p>把兩個簡諧運動接到示波器，調整頻率比和相位差，觀察光點軌跡。</p>
+<div><span>MODE: LISSAJOUS</span></div></a>
             <!-- 預留位置 -->
              <div class="glass-card p-6 rounded-2xl border-dashed border-slate-700 bg-transparent flex flex-col items-center justify-center text-center h-full min-h-[200px] opacity-60 hover:opacity-100 hover:border-emerald-500/50 cursor-pointer transition-all">
                 <div class="text-4xl text-slate-600 mb-2 group-hover:text-emerald-500">
@@ -350,7 +344,7 @@
     </main>
 
     <footer class="mt-auto py-8 text-slate-600 text-xs text-center font-mono">
-        SYSTEM_ID: LAB_v4.1 | 瑜的神祕妙妙工具屋
+        SYSTEM_ID: LAB_v5.0 預覽 | 瑜的神祕妙妙工具屋
     </footer>
 
     <script>
@@ -423,10 +417,12 @@
                 if(match)count++;
             });
             filterBtns.forEach(btn=>{const active=btn.dataset.filter===filter;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
+            document.getElementById('clear-query').hidden=!q&&filter==='all';
             status.textContent='顯示 '+count+' / '+cards.length+' 項實驗';
         }
         filterBtns.forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;update();}));
         input.addEventListener('input',update);
+        document.getElementById('clear-query').onclick=()=>{input.value='';filter='all';update();input.focus()};
         update();
     </script>
 </body>

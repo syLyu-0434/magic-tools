@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>李沙育圖形｜瑜的神祕妙妙工具屋</title>
+<script src="../theme-v4.js"></script>
+<link rel="stylesheet" href="scope.css">
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:0 auto;background:var(--sheet);color:var(--print);font:16px/1.7 Arial,sans-serif;padding:20px 5%}header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}a{color:inherit}header button{margin-left:auto}h1{margin:20px 0 10px}.scope canvas{height:clamp(280px,45vw,510px)}.scope{border-block:2px solid;padding:20px 0}.knobs label{margin-bottom:14px}output{font-family:monospace}small{font:12px monospace}#trace{display:block;margin-top:12px}
+</style></head><body class="suite"><header><a href="../lab.html">實驗室</a><a href="../index.html">桌面</a><button data-theme-toggle>暗色</button></header>
+<main><h1>李沙育圖形</h1><small>實驗 18 · MODE: LISSAJOUS</small>
+<p>一個光點同時做水平與垂直簡諧運動。調整兩個頻率，觀察它何時回到相同的運動狀態。</p><div class="scope">
+<canvas aria-label="李沙育圖形，水平與垂直位移振幅均為一，橘點代表當前位置"></canvas>
+<div class="knobs">
+<label>水平頻率<output></output><input type="range" min="1" max="8" value="3" aria-label="水平頻率 Hz"></label>
+<label>垂直頻率<output></output><input type="range" min="1" max="8" value="2" aria-label="垂直頻率 Hz"></label>
+<label>初相位差<output></output><input type="range" min="0" max="360" step="5" value="45" aria-label="垂直初相位差 度"></label>
+<div class="actions"><button class="run">追蹤光點</button><button class="reset">重設</button></div>
+</div></div>
+
+<output id="trace"></output>
+<h2>為什麼會閉合？</h2>
+<p>x = sin(2π fₓ t)，y = sin(2π fᵧ t + φ)。兩軸振幅都設為 1，時間 t 以秒計，頻率以 Hz 計。相位差 φ 由角度換成弧度後代入。</p>
+<p>這裡只允許整數頻率。兩軸共同週期等於 1 除以兩個頻率數值的最大公因數，單位為秒。綠線畫出完整一秒的軌跡，橘點顯示運動位置。</p>
+<h2>自己試試</h2><p>將兩個頻率都設為 1 Hz。把相位差從 0° 逐步調到 90°，觀察直線怎樣張開成圓。再調到 180°，斜率有什麼改變？</p>
+</main><script src="scope.js"></script></body></html>
