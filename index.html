@@ -270,13 +270,14 @@
 <section class="archive-hero suite" id="window" aria-label="實驗視窗">
 <div class="bar"><b>示波器.exe</b><div><button id="mini" aria-label="最小化">＿</button><button id="max" aria-label="放大視窗" aria-pressed="false">□</button><button id="close" aria-label="關閉視窗">×</button></div></div>
 <div class="inside">
-<small>實驗 18　／　數學與物理</small><h1>李沙育圖形</h1>
+<small>實驗 18　／　數學與物理</small><h1>利薩如圖形</h1>
 <p>把兩個互相垂直的簡諧運動畫在一起。試試頻率相同、相位差 90° 會出現什麼？</p><div class="scope">
-<canvas aria-label="李沙育圖形，水平與垂直位移振幅均為一，橘點代表當前位置"></canvas>
+<canvas aria-label="利薩如圖形，水平與垂直位移振幅均為一，橘點代表當前位置"></canvas>
 <div class="knobs">
-<label>水平頻率<output></output><input type="range" min="1" max="8" value="3" aria-label="水平頻率 Hz"></label>
-<label>垂直頻率<output></output><input type="range" min="1" max="8" value="2" aria-label="垂直頻率 Hz"></label>
-<label>初相位差<output></output><input type="range" min="0" max="360" step="5" value="45" aria-label="垂直初相位差 度"></label>
+<label>水平頻率<output></output><input type="range" min="0.01" max="8" step="0.01" value="3" aria-label="水平頻率 Hz"></label>
+<label>垂直頻率<output></output><input type="range" min="0.01" max="8" step="0.01" value="2" aria-label="垂直頻率 Hz"></label>
+<label>初相位差<output></output><input type="range" min="0" max="360" step="1" value="45" aria-label="垂直初相位差 度"></label>
+<div class="rate">追蹤速度<select aria-label="追蹤速度"><option value=".01">0.01×</option><option value=".025">0.025×</option><option value=".05" selected>0.05×</option><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select></div>
 <div class="actions"><button class="run">追蹤光點</button><button class="reset">重設</button></div>
 </div></div>
 
@@ -301,7 +302,7 @@
                 <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
                     最新消息
                 </h3>
-                <ul class="space-y-3 text-sm text-slate-300"><li><span>5.0 預覽</span><span>研究桌面、示波器與李沙育圖形。<a href="sim/collision.html">上次的碰撞研究台</a></span></li>
+                <ul class="space-y-3 text-sm text-slate-300"><li><span>5.0 預覽</span><span>研究桌面、示波器與利薩如圖形。<a href="sim/collision.html">上次的碰撞研究台</a></span></li>
                     <li class="flex flex-col sm:flex-row gap-1 sm:gap-3 border-b border-white/5 pb-2"><span class="font-mono shrink-0">2026.12.27</span><span>Version 4.1：新增一維碰撞研究台，可慢放與逐格比較滑車速度、動量及動能。</span></li>
 <li class="flex flex-col sm:flex-row gap-1 sm:gap-3"><span class="font-mono shrink-0">2026.12.16</span><span>Version 4.0：研究室全站改版、亮暗模式、新版控制台與分岔及混沌實驗（Logistic map、受迫阻尼單擺）。</span></li>
                     <li class="flex flex-col sm:flex-row gap-1 sm:gap-3 border-b border-white/5 pb-2 last:border-0 last:pb-0"><span class="text-emerald-400 font-mono shrink-0">2026.12.01</span><span>Beta 3.1：新增康威生命遊戲互動模擬，探索細胞自動機；12 月限定聖誕彩蛋。</span></li>
