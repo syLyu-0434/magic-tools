@@ -54,6 +54,7 @@ def smoke(page, base, path, size):
             check(nav_display in ("flex", "grid"), "V4 navigation stylesheet missing: " + nav_display)
             check(page.locator(".archive-nav").evaluate("el=>getComputedStyle(el).borderBottomStyle") != "none", "V4 navigation border missing")
             check(page.locator(".archive-hero").evaluate("el=>getComputedStyle(el).display") == "grid", "V4 hero stylesheet missing")
+            check(page.evaluate("Math.abs(document.querySelector('main').getBoundingClientRect().left - document.querySelector('.archive-nav').getBoundingClientRect().left) < 2"), "home alignment")
             check(page.locator("#canvas-bg").evaluate("el=>getComputedStyle(el).opacity") == "0", "legacy background visible")
             check(page.locator("body").evaluate("el=>getComputedStyle(el).getPropertyValue('--paper').trim()") != "", "theme tokens missing")
         # Most canvas simulations draw during initialization or on resize.
@@ -73,16 +74,30 @@ def smoke(page, base, path, size):
             results.append({"test": size + " " + path + " external request observations", "status": "observation", "detail": failures})
         page.remove_listener("pageerror", error)
         page.remove_listener("requestfailed", fail)
+def collision_test(page, base):
+    wait_ready(page, base, "sim/collision.html")
+    values = page.locator("td")
+    check(values.all_text_contents() == ["3.00","0.00","0.00","3.00","3.00","3.00","4.50","4.50"], "elastic exchange")
+    page.select_option("#preset", index=1)
+    check(values.nth(1).inner_text() == "-2.00", "rebound")
+    page.select_option("#preset", index=2)
+    page.click("#end")
+    check(values.nth(7).inner_text() == "0.00" and page.is_visible("#reveal"), "inelastic")
+    page.click("#reset")
+    page.locator("#clock").press("ArrowRight")
+    check(page.input_value("#clock") == "-499", "seek")
+    check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "collision overflow")
+
 def lab_test(page, base):
     wait_ready(page, base, "lab.html")
-    check(page.locator("#experiment-grid>a[data-experiment]").count() == 16, "catalogue count")
+    check(page.locator("#experiment-grid>a[data-experiment]").count() == 17, "catalogue count")
     page.locator('[data-filter="math"]').click()
     page.locator("#archive-search").fill("Logistic")
     check(page.locator("#experiment-grid>a[data-experiment]:visible").count() == 1, "combined filter")
     check(page.locator("#experiment-grid>a[data-experiment]:visible").get_attribute("data-experiment") == "16", "stable ID")
     page.locator("#archive-search").fill("")
     page.locator('[data-filter="all"]').click()
-    check(page.locator("#experiment-grid>a[data-experiment]:visible").count() == 16, "reset filters")
+    check(page.locator("#experiment-grid>a[data-experiment]:visible").count() == 17, "reset filters")
 def notes_test(page, base):
     wait_ready(page, base, "notes.html")
     page.locator(".post-card").first.click()
@@ -214,7 +229,7 @@ def theme_console_test(page, base):
     check(page.locator("html").get_attribute("data-theme") == "dark", "simulation toggle")
     wait_ready(page, base, "index.html")
     check(page.locator("[data-recent-experiment]").get_attribute("href") == "sim/game-of-life.html", "recent experiment")
-    check(page.locator(".featured-experiment").get_attribute("href") == "sim/logistic-map.html", "feature remains independently accessible")
+    check(page.locator(".featured-experiment").get_attribute("href") == "sim/collision.html", "feature remains independently accessible")
     page.locator("#menu-btn").click()
     page.locator('[data-theme-select="light"]').click()
     page.screenshot(path=str(OUT / ("console-"+str(page.viewport_size["width"])+"-light.png")), animations="disabled")
@@ -245,7 +260,7 @@ def main():
                 page = context.new_page()
                 for path in PAGES:
                     record(name+" "+path, lambda path=path: smoke(page,base,path,name))
-                for fn in [theme_console_test, lab_test, notes_test, quiz_test, map_test, logistic_test, physical_chaos_test, quiz_contrast_test, contact_test, plot_theme_test, life_test]:
+                for fn in [theme_console_test, lab_test, collision_test, notes_test, quiz_test, map_test, logistic_test, physical_chaos_test, quiz_contrast_test, contact_test, plot_theme_test, life_test]:
                     record(name+" "+fn.__name__, lambda fn=fn: fn(page,base))
                 context.close()
             for timestamp, expected in [("2026-12-19T15:59:59Z",False),("2026-12-19T16:00:00Z",True),("2026-12-31T15:59:59Z",True),("2026-12-31T16:00:00Z",False),("2027-12-20T00:00:00Z",False)]:

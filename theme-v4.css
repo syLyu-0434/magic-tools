@@ -167,7 +167,7 @@ body.personal-home{background-image:none}
 .personal-home .archive-nav{border-bottom:1px solid var(--line);padding:12px 0;gap:16px}
 .personal-home .archive-nav strong{font-family:inherit;font-size:14px}
 .personal-home .archive-nav a{font-size:13px}
-.personal-home main{padding:26px 0 40px}
+.personal-home main{margin-inline:auto;padding:26px 0 40px}
 .v4.personal-home .archive-hero{grid-template-columns:minmax(0,1fr) auto;gap:18px;min-height:0;padding:8px 0 22px;border:0;align-items:center}
 .v4.personal-home .archive-hero h1{font:700 clamp(26px,4.1vw,42px)/1.35 var(--site-sans);max-width:none;letter-spacing:-.035em;margin:6px 0 12px}
 .personal-home .archive-kicker{font:12px/1.5 var(--site-sans);letter-spacing:0;color:var(--muted)}
