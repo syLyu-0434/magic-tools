@@ -6,8 +6,7 @@
     <title>瑜的神祕妙妙工具屋</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
     <!-- 引入 Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -232,11 +231,14 @@
 <link rel="stylesheet" href="research-v4.css">
 <link rel="stylesheet" href="theme-v4.css">
 <script src="theme-v4.js"></script>
-</head>
+<link rel="stylesheet" href="instrument/font.css">
+<link rel="stylesheet" href="sim/scope.css">
+<link rel="stylesheet" href="desk.css">
+<script defer src="sky.js"></script><script defer src="sim/scope.js"></script><script defer src="desk.js"></script></head>
 <body class="v4 personal-home min-h-screen selection:bg-cyan-500 selection:text-white">
 
     <!-- 背景特效 Canvas -->
-    <canvas id="canvas-bg"></canvas>
+    <canvas id="sky" aria-hidden="true"></canvas><canvas id="canvas-bg"></canvas>
 
     <!-- 時空裂縫遮罩 -->
     <div id="rift-overlay">
@@ -248,14 +250,14 @@
     </div>
 
     <!-- 側邊欄按鈕 -->
-    <header class="archive-nav"><strong>瑜的神祕妙妙工具屋</strong><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html">地圖</a><a href="contact.html">通訊</a><button type="button" data-theme-toggle aria-pressed="false">暗色</button><button id="menu-btn" type="button" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars-staggered" aria-hidden="true"></i> 控制台</button></header>
+    <header class="archive-nav"><strong>瑜的神祕妙妙工具屋</strong><small>5.0 預覽</small><a href="index.html">中央研究室</a><a href="lab.html">實驗室</a><a href="notes.html">筆記</a><a href="teacher-exam.html">教檢</a><a href="taiwan-map.html">地圖</a><a href="contact.html">通訊</a><button type="button" data-theme-toggle aria-pressed="false">暗色</button><button id="menu-btn" type="button" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars-staggered" aria-hidden="true"></i> 控制台</button></header>
 
     <!-- 側邊欄本體 -->
     <dialog id="sidebar" class="sidebar-glass -translate-x-full" role="dialog" aria-modal="true" aria-labelledby="console-title" aria-hidden="true" inert>
 <div class="console-head"><div><div class="console-kicker"></div><h2 id="console-title">研究室控制台</h2><div class="console-status"><span class="console-dot" aria-hidden="true"></span><button type="button" id="sys-status">System Status: Online</button></div></div><button type="button" class="console-close" id="console-close" aria-label="關閉控制台" autofocus>×</button></div>
 <section aria-label="顯示設定"><div class="console-label">顯示設定</div><div class="console-theme"><button type="button" data-theme-select="light" aria-pressed="false">淺色</button><button type="button" data-theme-select="dark" aria-pressed="false">深色</button></div></section>
 <section aria-label="研究室導覽"><div class="console-label">網站導覽</div><nav class="console-nav"><a href="index.html"><span class="console-num">01</span><span><strong>中央研究室</strong><small>研究日誌與索引</small></span><span class="console-arrow" aria-hidden="true"></span></a><a href="lab.html"><span class="console-num">02</span><span><strong>實驗器材室</strong><small>物理及數學模擬</small></span><span class="console-arrow" aria-hidden="true"></span></a><a href="notes.html"><span class="console-num">03</span><span><strong>資料檔案室</strong><small>私人筆記</small></span><span class="console-arrow" aria-hidden="true"></span></a><a href="teacher-exam.html"><span class="console-num">04</span><span><strong>教育研究</strong><small>教師檢定刷題</small></span><span class="console-arrow" aria-hidden="true"></span></a><a href="taiwan-map.html"><span class="console-num">05</span><span><strong>地理資料</strong><small>臺灣行政區挑戰</small></span><span class="console-arrow" aria-hidden="true"></span></a><a href="contact.html"><span class="console-num">06</span><span><strong>通訊陣列</strong><small>聯絡與合作</small></span><span class="console-arrow" aria-hidden="true"></span></a></nav></section>
-<section class="console-diagnostics" aria-label="系統資訊"><div class="console-label">系統資訊</div><div><span>LOCAL TIME / TPE</span><output id="console-clock">--:--</output></div><div><span>COORDS</span><output id="coords">0.0, 0.0</output></div><div><span>BUILD</span><output>V4.1</output></div><div><button type="button" id="pmode-trigger">P-MODE: <span id="pmode-val">ACTIVE</span></button></div></section>
+<section class="console-diagnostics" aria-label="系統資訊"><div class="console-label">系統資訊</div><div><span>LOCAL TIME / TPE</span><output id="console-clock">--:--</output></div><div><span>COORDS</span><output id="coords">0.0, 0.0</output></div><div><span>BUILD</span><output>V5.0 PREVIEW</output></div><div><button type="button" id="pmode-trigger">P-MODE: <span id="pmode-val">ACTIVE</span></button></div></section>
 </dialog>
 
     <!-- 遮罩 -->
@@ -264,7 +266,24 @@
     <!-- 主要內容 -->
     <main class="relative z-10 container mx-auto px-6 min-h-screen flex flex-col items-center justify-center py-20" id="main-content">
         
-        <section class="archive-hero"><div><p class="archive-kicker">私人科學研究室</p><h1>瑜的神祕妙妙工具屋</h1><p class="hero-lead">放一些自己寫的物理模擬、數學小實驗、教學工具，還有其他雜七雜八的東西。</p></div><div class="hero-visual">
+<div class="workspace">
+<section class="archive-hero suite" id="window" aria-label="實驗視窗">
+<div class="bar"><b>示波器.exe</b><div><button id="mini" aria-label="最小化">＿</button><button id="max" aria-label="放大視窗" aria-pressed="false">□</button><button id="close" aria-label="關閉視窗">×</button></div></div>
+<div class="inside">
+<small>實驗 18　／　數學與物理</small><h1>利薩如圖形</h1>
+<p>把兩個互相垂直的簡諧運動畫在一起。試試頻率相同、相位差 90° 會出現什麼？</p><div class="scope">
+<canvas aria-label="利薩如圖形，水平與垂直位移振幅均為一，橘點代表當前位置"></canvas>
+<div class="knobs">
+<label>水平頻率<output></output><input type="range" min="0.01" max="8" step="0.01" value="3" aria-label="水平頻率 Hz"></label>
+<label>垂直頻率<output></output><input type="range" min="0.01" max="8" step="0.01" value="2" aria-label="垂直頻率 Hz"></label>
+<label>初相位差<output></output><input type="range" min="0" max="360" step="1" value="45" aria-label="垂直初相位差 度"></label>
+<div class="rate">追蹤速度<select aria-label="追蹤速度"><option value=".01">0.01×</option><option value=".025">0.025×</option><option value=".05" selected>0.05×</option><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select></div>
+<div class="actions"><button class="run">追蹤光點</button><button class="reset">重設</button></div>
+</div></div>
+
+<div class="runrow"><a href="lab.html">全部 18 個實驗</a><a class="featured-experiment" href="sim/lissajous.html">開啟完整實驗 ↗</a></div></div>
+</section>
+<aside class="station"><div class="hero-visual">
         <div class="mb-10 relative group cursor-pointer animate-float" id="logo-container">
             <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full blur-2xl opacity-30 group-hover:opacity-60 transition duration-1000"></div>
             <div class="relative w-40 h-40 rounded-full bg-slate-900 ring-1 ring-white/20 flex items-center justify-center overflow-hidden shadow-2xl logo-circle">
@@ -273,19 +292,17 @@
             </div>
         </div>
 
-</div></section>
-<p class="site-edition">Version 4.1 · 17 個互動實驗</p>
-
-<div class="archive-columns">
-        <!-- 最新消息 -->
-        <section class="archive-log" style="grid-column:2;grid-row:1"><a class="featured-experiment" href="sim/collision.html"><div><small>最近新增 · 實驗 17</small><strong>一維碰撞研究台</strong><p>輕車撞上重車會反彈嗎？調整質量與初速，對照碰撞前後的動量和動能。</p><span>進入實驗</span></div><svg viewBox="0 0 230 100" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2"><path d="M5 80H225M26 60V35H81V60ZM142 60V35H197V60ZM26 21H98L88 13M98 21L88 29M195 21H150L160 13M150 21L160 29"/><circle cx="38" cy="70" r="9"/><circle cx="68" cy="70" r="9"/><circle cx="155" cy="70" r="9"/><circle cx="185" cy="70" r="9"/></g></svg></a>
+</div><button id="journal">研究日誌</button></aside>
+</div>
+<div class="dock"><button id="restore">示波器</button>
 <a class="recent-experiment" data-recent-experiment href="lab.html" hidden><span class="recent-symbol" aria-hidden="true"></span><span><small>繼續上次實驗</small><strong>最近實驗</strong></span><span class="console-arrow" aria-hidden="true"></span></a>
-<h2>更新紀錄</h2>
+<time id="desk-clock"></time></div>
+<dialog id="logs"><div class="bar"><b>研究日誌.txt</b><button aria-label="關閉日誌" onclick="this.closest('dialog').close()">×</button></div><section class="archive-log"><h2>更新紀錄</h2>
             <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
                 <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
                     最新消息
                 </h3>
-                <ul class="space-y-3 text-sm text-slate-300">
+                <ul class="space-y-3 text-sm text-slate-300"><li><span>5.0 預覽</span><span>研究桌面、示波器與利薩如圖形。<a href="sim/collision.html">上次的碰撞研究台</a></span></li>
                     <li class="flex flex-col sm:flex-row gap-1 sm:gap-3 border-b border-white/5 pb-2"><span class="font-mono shrink-0">2026.12.27</span><span>Version 4.1：新增一維碰撞研究台，可慢放與逐格比較滑車速度、動量及動能。</span></li>
 <li class="flex flex-col sm:flex-row gap-1 sm:gap-3"><span class="font-mono shrink-0">2026.12.16</span><span>Version 4.0：研究室全站改版、亮暗模式、新版控制台與分岔及混沌實驗（Logistic map、受迫阻尼單擺）。</span></li>
                     <li class="flex flex-col sm:flex-row gap-1 sm:gap-3 border-b border-white/5 pb-2 last:border-0 last:pb-0"><span class="text-emerald-400 font-mono shrink-0">2026.12.01</span><span>Beta 3.1：新增康威生命遊戲互動模擬，探索細胞自動機；12 月限定聖誕彩蛋。</span></li>
@@ -330,60 +347,7 @@
         </section>
 
         <!-- 工具傳送門 -->
-        <section style="grid-column:1;grid-row:1"><h2>工具與實驗</h2><div id="tool-grid">
-            
-            <!-- 臺灣行政區填圖 -->
-            <a href="taiwan-map.html" class="glass-card p-8 rounded-3xl flex flex-col items-center text-center group relative overflow-hidden">
-                <div class="absolute -right-10 -top-10 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl group-hover:bg-cyan-500/20 transition-colors"></div>
-                <div class="w-20 h-20 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-[10deg] transition-transform shadow-inner">
-                    <i class="fa-solid fa-map-location-dot text-4xl text-cyan-400"></i>
-                </div>
-                <h3 class="text-2xl font-bold mb-3 text-white">臺灣行政區挑戰</h3>
-                <p class="text-slate-400 leading-relaxed text-sm">練習辨認臺灣縣市及行政區。</p>
-            </a>
-
-            <!-- 祕密筆記 -->
-            <a href="notes.html" class="glass-card p-8 rounded-3xl flex flex-col items-center text-center group relative overflow-hidden animate-float-delay">
-                <div class="absolute -right-10 -top-10 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-colors"></div>
-                <div class="w-20 h-20 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-[-10deg] transition-transform shadow-inner">
-                    <i class="fa-solid fa-book-journal-whills text-4xl text-purple-400"></i>
-                </div>
-                <h3 class="text-2xl font-bold mb-3 text-white">瑜的祕密筆記</h3>
-                <p class="text-slate-400 leading-relaxed text-sm">學術、生活與其他筆記。</p>
-            </a>
-
-            <!-- 物理實驗室 -->
-            <a href="lab.html" class="glass-card p-8 rounded-3xl flex flex-col items-center text-center group relative overflow-hidden">
-                <div class="absolute -right-10 -top-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl group-hover:bg-emerald-500/20 transition-colors"></div>
-                <div class="w-20 h-20 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-[10deg] transition-transform shadow-inner">
-                    <i class="fa-solid fa-flask text-4xl text-emerald-400"></i>
-                </div>
-                <h3 class="text-2xl font-bold mb-3 text-white">物理實驗室</h3>
-                <p class="text-slate-400 leading-relaxed text-sm">力學、光學、波動與數學的互動模擬。</p>
-            </a>
-            <!-- 教檢刷題 -->
-            <a href="teacher-exam.html" class="glass-card p-8 rounded-3xl flex flex-col items-center text-center group relative overflow-hidden">
-                <div class="absolute -right-10 -top-10 w-32 h-32 bg-yellow-500/10 rounded-full blur-3xl group-hover:bg-yellow-500/20 transition-colors"></div>
-                <div class="w-20 h-20 bg-yellow-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-[-10deg] transition-transform shadow-inner">
-                    <i class="fa-solid fa-chalkboard-user text-4xl text-yellow-400"></i>
-                </div>
-                <h3 class="text-2xl font-bold mb-3 text-white">教檢刷題練習</h3>
-                <p class="text-slate-400 leading-relaxed text-sm">教師資格考試歷屆題庫與練習。</p>
-            </a>
-            <!-- 聯絡 (導向 contact.html) -->
-            <a href="contact.html" class="glass-card p-8 rounded-3xl flex flex-col items-center text-center group relative overflow-hidden animate-float-delay">
-                <div class="absolute -right-10 -top-10 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl group-hover:bg-orange-500/20 transition-colors"></div>
-                <div class="w-20 h-20 bg-orange-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-[-10deg] transition-transform shadow-inner">
-                    <i class="fa-solid fa-satellite-dish text-4xl text-orange-400"></i>
-                </div>
-                <h3 class="text-2xl font-bold mb-3 text-white">通訊陣列</h3>
-                <p class="text-slate-400 leading-relaxed text-sm">回報問題，或是聯絡我。</p>
-            </a>
-            
-        </div>
-
-        </section></div>
-<!-- 惡搞按鈕 (不穩定的核心) -->
+        </dialog><nav id="shortcuts" aria-label="桌面捷徑"><div id="tool-grid"><a class="glass-card" href="lab.html"><canvas width="32" height="32" aria-hidden="true"></canvas><span>實驗室</span></a><a class="glass-card" href="notes.html"><canvas width="32" height="32" aria-hidden="true"></canvas><span>祕密筆記</span></a><a class="glass-card" href="teacher-exam.html"><canvas width="32" height="32" aria-hidden="true"></canvas><span>教檢刷題</span></a><a class="glass-card" href="taiwan-map.html"><canvas width="32" height="32" aria-hidden="true"></canvas><span>行政區挑戰</span></a><a class="glass-card" href="contact.html"><canvas width="32" height="32" aria-hidden="true"></canvas><span>通訊陣列</span></a></div></nav><!-- 惡搞按鈕 (不穩定的核心) -->
         <button id="chaos-btn" onclick="handleChaosClick()" class="mt-20 px-10 py-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold transition-all duration-300 shadow-[0_0_20px_rgba(220,38,38,0.5)] hover:shadow-[0_0_40px_rgba(220,38,38,0.8)] active:scale-95 group relative z-50">
             <span class="relative z-10 flex items-center gap-2">
                 <i class="fa-solid fa-radiation animate-spin-slow"></i>
@@ -423,7 +387,7 @@
     </dialog>
 
     <footer class="relative z-10 py-12 text-center text-slate-600 text-xs tracking-widest uppercase">
-        <p>&copy; <span id="year"></span> 瑜的神祕妙妙工具屋 | Version 4.1</p>
+        <p>&copy; <span id="year"></span> 瑜的神祕妙妙工具屋 | Version 5.0 預覽</p>
         <p class="mt-3"><a href="research-room.html" style="color:var(--muted);text-decoration:underline;text-underline-offset:3px">未歸檔紀錄</a></p>
     </footer>
 

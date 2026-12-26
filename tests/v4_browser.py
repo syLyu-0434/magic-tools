@@ -74,6 +74,30 @@ def smoke(page, base, path, size):
             results.append({"test": size + " " + path + " external request observations", "status": "observation", "detail": failures})
         page.remove_listener("pageerror", error)
         page.remove_listener("requestfailed", fail)
+def desktop_test(page, base):
+    wait_ready(page, base, "index.html")
+    page.click("#mini")
+    check(not page.is_visible("#window"), "minimized")
+    page.click("#restore")
+    page.click("#journal")
+    page.keyboard.press("Escape")
+    check(not page.is_visible("#logs"), "journal closed")
+    page.locator(".knobs input").first.press("Home")
+    page.click(".featured-experiment")
+    page.wait_for_url("**/lissajous.html")
+    check(page.locator(".knobs input").first.input_value()=="0.01","scope settings")
+    page.click(".reset")
+    check(page.locator(".knobs input").first.input_value()=="3","reset")
+    page.locator(".knobs input").first.press("ArrowRight")
+    page.locator(".knobs input").last.press("ArrowRight")
+    check(page.locator(".knobs input").first.input_value()=="3.01", "centihertz")
+    check(page.locator(".knobs input").last.input_value()=="46", "degree")
+    check("100.000 s" in page.inner_text("#trace"), "decimal period")
+    check(page.input_value(".rate select")==".05","slow speed")
+    page.click(".run")
+    check(page.locator(".run").inner_text()=="暫停", "play")
+    page.click(".run")
+
 def collision_test(page, base):
     wait_ready(page, base, "sim/collision.html")
     values = page.locator("td")
@@ -90,14 +114,14 @@ def collision_test(page, base):
 
 def lab_test(page, base):
     wait_ready(page, base, "lab.html")
-    check(page.locator("#experiment-grid>a[data-experiment]").count() == 17, "catalogue count")
+    check(page.locator("#experiment-grid>a[data-experiment]").count() == 18, "catalogue count")
     page.locator('[data-filter="math"]').click()
     page.locator("#archive-search").fill("Logistic")
     check(page.locator("#experiment-grid>a[data-experiment]:visible").count() == 1, "combined filter")
     check(page.locator("#experiment-grid>a[data-experiment]:visible").get_attribute("data-experiment") == "16", "stable ID")
     page.locator("#archive-search").fill("")
     page.locator('[data-filter="all"]').click()
-    check(page.locator("#experiment-grid>a[data-experiment]:visible").count() == 17, "reset filters")
+    check(page.locator("#experiment-grid>a[data-experiment]:visible").count() == 18, "reset filters")
 def notes_test(page, base):
     wait_ready(page, base, "notes.html")
     page.locator(".post-card").first.click()
@@ -229,7 +253,7 @@ def theme_console_test(page, base):
     check(page.locator("html").get_attribute("data-theme") == "dark", "simulation toggle")
     wait_ready(page, base, "index.html")
     check(page.locator("[data-recent-experiment]").get_attribute("href") == "sim/game-of-life.html", "recent experiment")
-    check(page.locator(".featured-experiment").get_attribute("href") == "sim/collision.html", "feature remains independently accessible")
+    check(page.locator(".featured-experiment").get_attribute("href") == "sim/lissajous.html", "feature remains independently accessible")
     page.locator("#menu-btn").click()
     page.locator('[data-theme-select="light"]').click()
     page.screenshot(path=str(OUT / ("console-"+str(page.viewport_size["width"])+"-light.png")), animations="disabled")
@@ -260,7 +284,7 @@ def main():
                 page = context.new_page()
                 for path in PAGES:
                     record(name+" "+path, lambda path=path: smoke(page,base,path,name))
-                for fn in [theme_console_test, lab_test, collision_test, notes_test, quiz_test, map_test, logistic_test, physical_chaos_test, quiz_contrast_test, contact_test, plot_theme_test, life_test]:
+                for fn in [theme_console_test, lab_test, desktop_test, collision_test, notes_test, quiz_test, map_test, logistic_test, physical_chaos_test, quiz_contrast_test, contact_test, plot_theme_test, life_test]:
                     record(name+" "+fn.__name__, lambda fn=fn: fn(page,base))
                 context.close()
             for timestamp, expected in [("2026-12-19T15:59:59Z",False),("2026-12-19T16:00:00Z",True),("2026-12-31T15:59:59Z",True),("2026-12-31T16:00:00Z",False),("2027-12-20T00:00:00Z",False)]:
